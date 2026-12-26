@@ -1,0 +1,14 @@
+{
+  "source": "User-supplied PAIRS R68 III-A seven-joint table, 2026-12-26",
+  "image_sha256": "b214536bbd664e25b7181da0f3889cfe9429e34f129418dd3ec13666d5a66c9a",
+  "scope": "Four user-specified joint-output overrides for new experiments only. No new system identification or hardware validation.",
+  "base": "release/ral/params.csv",
+  "base_sha256": "c9c808a17b24fe5f47a2fa6ed4b4f22a71a9ce1808885c71e817c1ce60998c43",
+  "units": {"armature": "kg*m^2", "damping": "N*m*s/rad"},
+  "rows": [
+    {"joint":"left_hip_pitch","runtime":{"armature":0.012011},"status":"R68 图表修订，未重新辨识"},
+    {"joint":"left_hip_roll","runtime":{"armature":0.023042},"status":"R68 图表修订，未重新辨识"},
+    {"joint":"left_ankle_pitch","runtime":{"damping":0.011343},"status":"R68 图表修订，未重新辨识"},
+    {"joint":"right_hip_pitch","runtime":{"armature":0.0103004},"status":"R68 图表修订，未重新辨识"}
+  ]
+}

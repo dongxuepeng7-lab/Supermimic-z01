@@ -1,0 +1,120 @@
+{
+  "params_sha256": "bf67e2e724880d7a1e9e9af420e5c3dba3b5d4df6a4bf2dd8ec3b770236744d5",
+  "manifest_sha256": "5073d2bceb45304e4fd566f1086190aa81399d7603eda2daf107dc31d66ae607",
+  "gravity_m_s2": {
+    "compiled": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "before_apply_example_only": [
+      0.0,
+      0.0,
+      -4.905
+    ],
+    "after_apply": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "s23001_SuperMimic": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "s23002_SuperMimic": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "s23003_SuperMimic": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "s23004_SuperMimic": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "s23005_SuperMimic": [
+      0.0,
+      0.0,
+      -9.81
+    ]
+  },
+  "B": {
+    "ready": true,
+    "enabled_parameters": 21,
+    "motion_count": 163
+  },
+  "C": {
+    "ready": true,
+    "enabled_parameters": 21,
+    "motion_count": 163
+  },
+  "fit": {
+    "count": 400,
+    "horizon": 32,
+    "unchanged_arrays": [
+      "a_prev",
+      "xi",
+      "epsilon",
+      "session_id",
+      "block_id",
+      "a_plus",
+      "a_minus"
+    ]
+  },
+  "cal": {
+    "count": 116,
+    "horizon": 32,
+    "unchanged_arrays": [
+      "a_prev",
+      "xi",
+      "epsilon",
+      "session_id",
+      "block_id",
+      "a_plus",
+      "a_minus"
+    ]
+  },
+  "motion_screen": [
+    {
+      "clip": "fallAndGetUp2_subject2__seg000.npz",
+      "max_inverted_height_m": 0.27101701498031616
+    },
+    {
+      "clip": "fallAndGetUp2_subject3__seg000.npz",
+      "max_inverted_height_m": 0.4385890066623688
+    },
+    {
+      "clip": "fallAndGetUp2_subject3__seg001.npz",
+      "max_inverted_height_m": 0.42889702320098877
+    },
+    {
+      "clip": "fallAndGetUp2_subject3__seg003.npz",
+      "max_inverted_height_m": 0.5332649946212769
+    },
+    {
+      "clip": "fallAndGetUp2_subject3__seg004.npz",
+      "max_inverted_height_m": 0.49021801352500916
+    },
+    {
+      "clip": "fallAndGetUp2_subject3__seg005.npz",
+      "max_inverted_height_m": 0.4374670088291168
+    },
+    {
+      "clip": "jumps1_subject2__seg006.npz",
+      "max_inverted_height_m": 0.48541000485420227
+    },
+    {
+      "clip": "jumps1_subject2__seg007.npz",
+      "max_inverted_height_m": 0.5224069952964783
+    },
+    {
+      "clip": "walk3_subject4__seg004.npz",
+      "max_inverted_height_m": 0.17857900261878967
+    }
+  ]
+}
