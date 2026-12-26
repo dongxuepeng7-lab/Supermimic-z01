@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-27",
+  "status": "research_design_proposal_not_implemented_not_launched",
+  "goal": "Develop D_v2 as a candidate method, with evidence of state-dependent horizon benefit beyond the strongest fixed-horizon and permutation controls; no guaranteed superiority.",
+  "evidence": {
+    "inputs": [
+      "release/ral/cd04_full_5080_review_20261127.json",
+      "release/ral/cd04_full_3090_review_20261127.json"
+    ],
+    "observed_5080_Demp_minus_perm_pp": 0.049079754601226,
+    "observed_5080_Demp_minus_fixed16_pp": -0.2453987730061357,
+    "strict4_bin_pass_counts_recomputed_from_existing_calibration": {
+      "5080": {
+        "501": 0,
+        "505": 2,
+        "509": 0,
+        "513": 1,
+        "517": 0
+      },
+      "3090": {
+        "501": 1,
+        "505": 0,
+        "509": 1,
+        "513": 0,
+        "517": 0
+      }
+    },
+    "scope": "These prefix4 counts are descriptive reuse of old cal records, not a new successful D validation."
+  },
+  "core_changes": [
+    {
+      "change": "Use task-gradient reliability rather than only open-loop q/qd response RMSE",
+      "reason": "Current calibration target does not directly measure policy-update quality; terminal critic input gradients also contribute.",
+      "method": "At matched full simulator and observation-history states, compare directional derivatives of imagined actor objectives with finite-amplitude physical closed-loop returns over the SAME fixed reference horizon for all candidates. Use independent repeated rollouts and multiple perturbation scales. Unstable/noise-dominated cases are failures, not reliable zero labels.",
+      "candidate_gradient": "g_h(s)=grad_theta[sum_{t<h} gamma^t S_t r_t + gamma^h S_h V(s_h)]",
+      "reference": "d_j(s)=[J_phys_T(theta+epsilon*v_j;s)-J_phys_T(theta-epsilon*v_j;s)]/(2*epsilon), with identical T, discount, termination rule, reference and full initial simulator/history state. For an initial proposal T=64 control steps; finite objective, not infinite-horizon ground truth.",
+      "score": "Fit a low-capacity predictor of noise-scaled abs(dot(g_h,v_j)-d_j), with direction agreement and trust-region eligibility checks. Fit selector on fit sessions; calibrate rejection/reliability on separate cal sessions. Finite sampled directions do NOT certify the full gradient.",
+      "selection": "Choose the lowest predicted reliable gradient-error horizon, ties resolved by smaller h. Do not choose simply the largest permitted horizon or force a long-window fraction."
+    },
+    {
+      "change": "Candidate horizons4/8/16/32; no forced rank split",
+      "reason": "Empirical16/32 spends75-85% of samples short; fixed16 outperforms current D. Even prefix4 old strict gate has sparse support.",
+      "fallback": "If no candidate is reliable, exclude that start from the additional model-gradient update in ALL matched arms, log exclusion/coverage, retain all such cases in policy evaluation. Abstain is not a differentiable H=0 V(s) actor update. Stop mechanism test if coverage or horizon diversity is inadequate; do not relabel fallback as certified."
+    },
+    {
+      "change": "Calibrate value/gradient bootstrap and contact-sensitive features",
+      "method": "Use root orientation/velocity, foot height/velocity, recent command reversal, saturation margin and reference phase as causal features. Train compact regularized selector on fit; no exponential bin expansion. Predicted future contact is model output, not privileged physics future. Fit/refresh one common critic on fit physical returns if needed, then copy/freeze the same critic across every mechanism arm.",
+      "limitation": "Value accuracy alone does not guarantee value-input-gradient accuracy. Gradient calibration must include bootstrap contribution. No claim that critic/contact is already proven to be the unique cause."
+    },
+    {
+      "change": "Constrain actor drift and expand training only after mechanism evidence",
+      "method": "Initial frozen C/model/critic mechanism experiment uses identical starts, optimizer, learning rate, trust-region rule and actor-update budget across arms. Any critic refresh or policy regularization is common infrastructure, not D-only assistance. Later online model/critic refresh must be shared by matched controls and needs a separate protocol."
+    }
+  ],
+  "initial_mechanism_comparison": {
+    "parents": "Reuse all five prespecified C_h4_w05 parents from one machine, without choosing best checkpoint/seed per outcome. Results conditional on these warm starts.",
+    "seeds": [
+      501,
+      505,
+      509,
+      513,
+      517
+    ],
+    "training_arms": [
+      "C_fixed4",
+      "C_fixed8",
+      "C_fixed16",
+      "C_fixed32",
+      "D_v2",
+      "C_perm_v2"
+    ],
+    "actor_runs": 30,
+    "extra_reference": "Untouched C_parent_live, zero updates; do not compare live window actors against EMA parent as if weights were identical.",
+    "core_controls": "All arms share the same reliability eligibility mask. Permute horizons only among eligible starts within each minibatch; preserve exact horizon histogram, accepted-start count, actor updates and dense computation. Do not discard rejected cases from reported coverage or evaluation.",
+    "budget": "Fix update count/checkpoints and all optimizer/trust-region settings before execution. Report environment transitions and calibration/selector/critic overhead, as well as assigned/computed imagination steps and wall time. No unverified runtime promise.",
+    "compute": "Primary causal design can execute the same dense32 graph in all six arms while truncating at the assigned horizon; distinguish this from optional packed/early-exit runtime measurements.",
+    "formal_tests": "D_v2 vs fixed16 designated primary policy contrast; D_v2 vs permutation designated primary mechanism contrast. Keep fixed4/8/32 outcomes and compare best fixed selected on development split, with equal search budget. No best-fixed selection using final test."
+  },
+  "stage_gates": [
+    "Development implementation must show better out-of-fit direction agreement and adequate trusted-state/horizon coverage before larger campaigns. Coverage thresholds must be recorded before looking at policy test scores; no numbers are invented here.",
+    "Freeze selector, optimization settings, primary metric, practical improvement margin and statistical analysis after development. Use separate confirmation conditions and, where feasible, fresh independent training parents/seeds. Reusing existing163 motions is a seen-motion robustness study, never unseen-motion generalization.",
+    "Confirm task completion/return benefit plus the mechanism contrast on all prespecified pairs; include paired uncertainty and all negative outcomes. Fewer steps at noninferior completion is an alternative efficiency claim only if its noninferiority margin and compute accounting are prespecified.",
+    "To attribute benefit to C+identification, add B+D_v2 with matched candidate calibration budget and same protocol; compare old risk rule under the same new training infrastructure if claiming the selector itself improved."
+  ],
+  "machine_roles": {
+    "5080": "Implement/fit task-sensitive selector and train all matched actor branches from the same prespecified local parents; retain world model and critic frozen for first causal comparison.",
+    "3090": "Verify finite-difference repeatability/calibration metrics and perform independent frozen-policy evaluations using transferred weights and manifests. Do not run a different development recipe and treat device differences as a controlled algorithm contrast."
+  },
+  "paper_implication": "D_v2 changes the selector hypothesis. Historical originalD validation failures and empiricalD results remain. Existing adaptive-horizon literature must be cited; task-gradient/identification linkage is a proposed contribution to verify, not an established novelty claim.",
+  "implementation_targets": [
+    "src/partymimic/experiments/windows.py:calibrate_windows/train_windows",
+    "src/partymimic/experiments/native_pairs.py:matched native state/perturbation generation",
+    "tools/ral_cd_full_worker.py:empirical_calibration (retain v1; add separate v2 path)",
+    "tools/ral_cd_full_night.py:paired matrix and metadata",
+    "new versioned development configuration; do not overwrite historicalcd04 protocol"
+  ],
+  "sources": [
+    {
+      "title": "AHAC — ICML 2024",
+      "url": "https://proceedings.mlr.press/v235/georgiev24a.html",
+      "relevance": "Adapts differentiable horizon to reduce gradient error near stiff contact. Does not establish success for this learned Z01 model."
+    },
+    {
+      "title": "MACURA — ICML 2024",
+      "url": "https://proceedings.mlr.press/v235/frauenknecht24a.html",
+      "relevance": "State-local model uncertainty informs synthetic rollout duration. Adaptive horizons alone are prior art."
+    },
+    {
+      "title": "MBPO — NeurIPS 2019",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html",
+      "relevance": "Short model rollouts branched from real simulator data mitigate compounding model bias; method differs from actor BPTT here."
+    }
+  ]
+}

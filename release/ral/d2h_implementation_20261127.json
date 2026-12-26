@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "created_unix": 1795786509.6573443,
+  "validation": {
+    "unit_checks": 6,
+    "all_passed": true,
+    "gpu_smoke_arms": [
+      "C_fixed16",
+      "D_v2",
+      "C_perm_v2"
+    ],
+    "gpu_updates_per_arm": 2,
+    "common_anchor_rows": 400,
+    "real_schedules_pairing_verified": true,
+    "frozen_wm_critic_verified_each_snapshot": true,
+    "actor_changed_and_finite": true,
+    "native_evaluator_smoke_episodes": 3,
+    "native_evaluator_nonfinite_steps": 0,
+    "smoke_only_not_experimental_results": true,
+    "path": "logs/ral_d2h_validation/20261127_212829"
+  },
+  "local_session": "logs/ral_d2h/d2h_01_3090",
+  "local_status_at_record": "running",
+  "local_current_at_record": "train_D_v2",
+  "remote_status": "manual_transfer_pending",
+  "package": "release/ral/ral_d2h_bundle_20261127.tar.gz",
+  "source_case": "3090seed513solecalibrationeligiblecase",
+  "limitations": [
+    "one seed; not proof of general superiority",
+    "source labels collected on3090and reused on5080",
+    "all evaluation motions/endpoints previously used for development",
+    "anchor coefficient/coverage and update budget changed together",
+    "physical-derivative directions and integration snapshots remain only in original source archive"
+  ],
+  "formal_results": false,
+  "response_test_accessed": false
+}

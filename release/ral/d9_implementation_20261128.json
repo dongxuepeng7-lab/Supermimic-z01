@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "created_unix": 1795796523.917817,
+  "validation": {
+    "unit_tests_passed": 10,
+    "native_label_smoke": {
+      "directions": 6,
+      "fit_only_Adam_directions": 4,
+      "random_directions": 2,
+      "finite_difference_vs_AD_checks_passed": true,
+      "smoke_num_envs": 16,
+      "scientific_data": false
+    },
+    "actor_smoke": {
+      "branches": [
+        "C_fixed4",
+        "C_fixed8",
+        "C_fixed16",
+        "C_fixed32",
+        "D_cf",
+        "C_perm_cf"
+      ],
+      "updates_per_branch": 2,
+      "pairing_verified": true,
+      "frozen_wm_critic": true,
+      "finite_updated_actor": true,
+      "fixture": "archived seed513 states and synthetic smoke-only window assignments; not D9 experimental calibration"
+    },
+    "evaluator_smoke": {
+      "episodes": 3,
+      "nonfinite_steps": 0,
+      "scientific_data": false
+    },
+    "path": "logs/ral_d9_validation/20261128_000900"
+  },
+  "analysis": "release/ral/d2h_review_20261128.json",
+  "config": "configs/ral/d_nine_hour_v1.json",
+  "config_sha256": "6a0d93d7e887b62784a657dde9b396ca1c105ba1f7bd119474f61e09dc1b2695",
+  "local_queue_submitted": "logs/ral_d9/d9_01_3090",
+  "remote_status": "bundle delivered to Downloads; manual transfer/launch pending",
+  "formal_results": false,
+  "response_test_accessed": false,
+  "local_status_at_verification": "running",
+  "local_current_at_verification": "s501_labels",
+  "package_install_check_only_passed": true,
+  "package": "release/ral/ral_d9_bundle_20261128.tar.gz"
+}

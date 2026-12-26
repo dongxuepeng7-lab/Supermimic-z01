@@ -1,0 +1,69 @@
+三小时 C / 动作条件窗口 D 实验（2026-11-28）
+
+目的
+3090继续C实验，5080检验不同动作特征对应不同训练窗口能否提升平均完成率。用户指定每台最多3小时，包含评估和3分钟收尾；不保证正结果。旧协议、失败校准和原始权重保持不变。
+
+3090：C响应监督的继续训练
+种子501/505。每种子从原始CD04的同一个C_h4_w05检查点开始，分为：
+  C_response_h4：响应窗口4、权重0.05、Huber、响应梯度比例上限0.1。
+  C_no_response：响应权重0，其余设置相同。
+每支2000个迭代（100个WM预热、1900个策略更新、10000个WM更新）；优化器等重新初始化，不能称为精确恢复。
+保留未续训C父策略EMA对照。三策略、两种子、nominal/identified两个工况、各两次独立进程重复，共24项评估，每项163动作。
+两支初始WM/actor/critic哈希必须一致。C父模型的响应数据重新在本机生成，fit用于训练，cal用于报告响应误差，原始response test不生成。
+这是共同C起点上的“保留/去掉响应监督”增量消融，不是从共同B起点重做原始B/C比较。
+预计约2.3—2.8小时；以真实完成状态为准，达到3小时留下完整检查点和缺失矩阵。
+
+5080：单策略 D_motion 动作条件训练窗口
+种子501/505，候选窗口4/8/16/32。
+使用完整d9_01_5080中已核验的固定窗口策略评估作为scout信息，但只允许读取原始fit100个动作的结果用于选窗。指标以完成率优先、有效时长比例打破平局。
+输入特征由已知参考动作计算：长度、关节速度/加速度、根部速度及高度变化等；不用动作文件名类别或测试结果作预测特征。
+预设深度2的决策树、每叶至少12个片段及3个会话。每个fit会话的训练窗口由排除该会话结果的模型决定。不会强行制造多窗口；若实际只选一种窗口，诚实标记机制不可识别。
+训练D_motion与C_perm_motion两个新策略，每支150次更新。置乱组每次更新的窗口数量与D完全相同。两者和旧固定4/8/16/32模型共享原始父模型、质量有效fit起始状态、随机抽样序列、学习率、动作约束、更新数和32步实际计算预算；配对检查不通过即停止。
+四个固定窗口权重复用D9既有训练，不再重复训练，但所有模型统一重新评估。每种子为父策略+四个固定+D+置乱共7个策略；nominal/midpoint/identified三个工况，各两次独立进程复测，共84项真实评估。
+主要完成率取未参与这次选择器拟合和策略微调的cal29+test34，共63个动作；全部163动作、fit100、cal29、test34分开报告。这里的holdout仅相对于新选择器/微调，历史父策略已经见过该动作库，历史评估也使用过它，不能称为完全未见的最终测试集。
+预测模型只决定训练反传窗口，最终D只有一份策略权重；不会在推理时按动作选择多个固定策略，也不会用事后最优窗口完成率冒充D的实测成绩。
+本版为经验动作条件D，与旧论文认证窗口或D9梯度误差校准是不同实验。不会更改旧失败记录，也不声称已满足旧理论保证。
+主判断：完整两种子配对矩阵中，D平均完成率高于所有固定窗口和置乱对照，同时两个种子实际使用多种训练窗口，才标记为有希望的初步结果。父策略的差值必须同时报告；两种子不提供最终优越性证明。
+预计约2.3—2.8小时；实际受本机评估速度影响。两次复测不能当作额外训练种子；已有仿真重复性限制仍需报告。
+
+启动与查看（在实际仓库根目录；脚本内部自动定位仓库）
+3090：
+  bash scripts/ral_3090_motion3h.sh --check-inputs
+  mkdir -p logs
+  nohup bash scripts/ral_3090_motion3h.sh --session motion3h01 > logs/motion3h01_3090_console.log 2>&1 < /dev/null &
+  bash scripts/ral_3090_motion3h.sh --status
+助手会在本机检查通过后提交3090任务，已有任务时不要重复执行启动命令。
+
+5080：把以下三个文件一起放到其Downloads目录：
+  ral_motion3h_code_20261128.tar.gz
+  ral_motion3h_code_20261128.tar.gz.sha256
+  install_ral_motion3h_20261128.sh
+执行：
+  bash ~/Downloads/install_ral_motion3h_20261128.sh --launch
+安装器会寻找现有Supermimic-z01仓库；若不是常见目录，加 --repo /实际路径/Supermimic-z01。
+它先校验压缩包、代码与所有必需原始模型/fit.npz。要求完整logs/ral_d9/d9_01_5080仍在本机；review压缩包不能替代这些输入。本次无需重传几百MB父模型包。
+仅安装不启动：去掉 --launch。只校验安装包（不写文件、不检查GPU数据）：加 --check-only。
+已安装后手动启动：
+  bash scripts/ral_5080_motion3h.sh --check-inputs
+  mkdir -p logs
+  nohup bash scripts/ral_5080_motion3h.sh --session motion3h01 > logs/motion3h01_5080_console.log 2>&1 < /dev/null &
+查看：
+  bash scripts/ral_5080_motion3h.sh --status
+  tail -n 40 logs/motion3h01_5080_console.log
+
+状态含义
+completed：计划评估矩阵完整，不代表D胜出。positive_primary_pilot仅表示预定平均差值方向满足初步条件。
+budget_exhausted：达到3小时，已完成部分保留，summary明确列出missing，不能把部分结果当完整结果。
+stopped：查看reason和对应任务console.log；不要删除失败目录重跑掩盖原因。
+--continue-session只利用原有剩余预算和已校验的完整任务，不重新发放3小时，不伪装恢复中断优化器。
+
+5080返回这三个轻量文件
+  logs/ral_motion3h/motion3h01_5080_review.tar.gz
+  logs/ral_motion3h/motion3h01_5080_review.tar.gz.sha256
+  logs/motion3h01_5080_console.log
+review在队列结束时自动生成；保留原始模型目录，先不要传全部权重。
+
+配置：configs/ral/motion_three_hour_v1.json
+队列：tools/ral_motion3h.py
+新C父模型入口/采集器：tools/ral_motion3h_joint.py、tools/ral_motion3h_pairs.py
+新D选择器/训练器：tools/ral_motion3h_math.py、tools/ral_motion3h_worker.py

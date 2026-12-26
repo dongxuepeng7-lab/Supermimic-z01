@@ -1,0 +1,625 @@
+{
+  "5080": {
+    "seeds": {
+      "501": {
+        "completion_percent": {
+          "C_parent_live": 85.18518518518518,
+          "C_fixed4": 84.65608465608466,
+          "C_fixed8": 84.39153439153439,
+          "C_fixed16": 83.5978835978836,
+          "C_fixed32": 85.18518518518519,
+          "D_motion": 84.65608465608466,
+          "C_perm_motion": 84.39153439153439
+        },
+        "counts_per_variant_scenario": {
+          "C_parent_live": {
+            "nominal": 106,
+            "midpoint": 108,
+            "identified": 108
+          },
+          "C_fixed4": {
+            "nominal": 105,
+            "midpoint": 107,
+            "identified": 108
+          },
+          "C_fixed8": {
+            "nominal": 104,
+            "midpoint": 107,
+            "identified": 108
+          },
+          "C_fixed16": {
+            "nominal": 101,
+            "midpoint": 107,
+            "identified": 108
+          },
+          "C_fixed32": {
+            "nominal": 105,
+            "midpoint": 109,
+            "identified": 108
+          },
+          "D_motion": {
+            "nominal": 103,
+            "midpoint": 109,
+            "identified": 108
+          },
+          "C_perm_motion": {
+            "nominal": 105,
+            "midpoint": 106,
+            "identified": 108
+          }
+        },
+        "actor_fit_histogram": {
+          "4": 62,
+          "8": 0,
+          "16": 26,
+          "32": 63
+        },
+        "fit_clip_horizons": {
+          "16": 15,
+          "32": 47,
+          "4": 38
+        },
+        "retrospective_best_fixed_by_motion": 323,
+        "selectable_frozen_policy_routing": 323
+      },
+      "505": {
+        "completion_percent": {
+          "C_parent_live": 91.26984126984127,
+          "C_fixed4": 91.53439153439153,
+          "C_fixed8": 90.47619047619048,
+          "C_fixed16": 90.21164021164022,
+          "C_fixed32": 89.68253968253968,
+          "D_motion": 89.15343915343915,
+          "C_perm_motion": 90.21164021164022
+        },
+        "counts_per_variant_scenario": {
+          "C_fixed4": {
+            "nominal": 116,
+            "midpoint": 114,
+            "identified": 116
+          },
+          "C_fixed8": {
+            "nominal": 114,
+            "midpoint": 112,
+            "identified": 116
+          },
+          "C_fixed16": {
+            "nominal": 113,
+            "midpoint": 112,
+            "identified": 116
+          },
+          "C_fixed32": {
+            "nominal": 112,
+            "midpoint": 111,
+            "identified": 116
+          },
+          "D_motion": {
+            "nominal": 110,
+            "midpoint": 113,
+            "identified": 114
+          },
+          "C_perm_motion": {
+            "nominal": 112,
+            "midpoint": 113,
+            "identified": 116
+          },
+          "C_parent_live": {
+            "nominal": 111,
+            "midpoint": 116,
+            "identified": 118
+          }
+        },
+        "actor_fit_histogram": {
+          "4": 42,
+          "8": 20,
+          "16": 13,
+          "32": 102
+        },
+        "fit_clip_horizons": {
+          "32": 57,
+          "8": 12,
+          "4": 20,
+          "16": 11
+        },
+        "retrospective_best_fixed_by_motion": 350,
+        "selectable_frozen_policy_routing": 343
+      },
+      "509": {
+        "completion_percent": {
+          "C_parent_live": 88.09523809523809,
+          "C_fixed4": 88.88888888888889,
+          "C_fixed8": 88.88888888888889,
+          "C_fixed16": 88.35978835978835,
+          "C_fixed32": 88.09523809523809,
+          "D_motion": 87.56613756613757,
+          "C_perm_motion": 87.83068783068784
+        },
+        "counts_per_variant_scenario": {
+          "C_parent_live": {
+            "nominal": 109,
+            "midpoint": 112,
+            "identified": 112
+          },
+          "C_fixed4": {
+            "nominal": 112,
+            "midpoint": 113,
+            "identified": 111
+          },
+          "C_fixed8": {
+            "nominal": 112,
+            "midpoint": 112,
+            "identified": 112
+          },
+          "C_fixed16": {
+            "nominal": 110,
+            "midpoint": 112,
+            "identified": 112
+          },
+          "C_fixed32": {
+            "nominal": 109,
+            "midpoint": 112,
+            "identified": 112
+          },
+          "D_motion": {
+            "nominal": 112,
+            "midpoint": 109,
+            "identified": 110
+          },
+          "C_perm_motion": {
+            "nominal": 111,
+            "midpoint": 110,
+            "identified": 111
+          }
+        },
+        "actor_fit_histogram": {
+          "4": 47,
+          "8": 0,
+          "16": 9,
+          "32": 97
+        },
+        "fit_clip_horizons": {
+          "32": 55,
+          "4": 37,
+          "16": 8
+        },
+        "retrospective_best_fixed_by_motion": 338,
+        "selectable_frozen_policy_routing": 332
+      },
+      "513": {
+        "completion_percent": {
+          "C_parent_live": 93.3862433862434,
+          "C_fixed4": 93.3862433862434,
+          "C_fixed8": 91.53439153439153,
+          "C_fixed16": 91.26984126984127,
+          "C_fixed32": 91.7989417989418,
+          "D_motion": 93.12169312169313,
+          "C_perm_motion": 92.32804232804233
+        },
+        "counts_per_variant_scenario": {
+          "C_fixed4": {
+            "nominal": 115,
+            "midpoint": 118,
+            "identified": 120
+          },
+          "C_fixed8": {
+            "nominal": 111,
+            "midpoint": 118,
+            "identified": 117
+          },
+          "C_fixed16": {
+            "nominal": 111,
+            "midpoint": 118,
+            "identified": 116
+          },
+          "C_fixed32": {
+            "nominal": 113,
+            "midpoint": 116,
+            "identified": 118
+          },
+          "D_motion": {
+            "nominal": 114,
+            "midpoint": 118,
+            "identified": 120
+          },
+          "C_perm_motion": {
+            "nominal": 115,
+            "midpoint": 117,
+            "identified": 117
+          },
+          "C_parent_live": {
+            "nominal": 115,
+            "midpoint": 120,
+            "identified": 118
+          }
+        },
+        "actor_fit_histogram": {
+          "4": 8,
+          "8": 34,
+          "16": 31,
+          "32": 78
+        },
+        "fit_clip_horizons": {
+          "32": 40,
+          "4": 5,
+          "8": 29,
+          "16": 26
+        },
+        "retrospective_best_fixed_by_motion": 354,
+        "selectable_frozen_policy_routing": 348
+      },
+      "517": {
+        "completion_percent": {
+          "C_parent_live": 92.06349206349206,
+          "C_fixed4": 92.85714285714286,
+          "C_fixed8": 92.85714285714286,
+          "C_fixed16": 92.5925925925926,
+          "C_fixed32": 93.65079365079364,
+          "D_motion": 93.91534391534393,
+          "C_perm_motion": 93.38624338624338
+        },
+        "counts_per_variant_scenario": {
+          "C_fixed8": {
+            "nominal": 115,
+            "midpoint": 118,
+            "identified": 118
+          },
+          "C_fixed16": {
+            "nominal": 116,
+            "midpoint": 118,
+            "identified": 116
+          },
+          "C_fixed32": {
+            "nominal": 118,
+            "midpoint": 118,
+            "identified": 118
+          },
+          "D_motion": {
+            "nominal": 115,
+            "midpoint": 120,
+            "identified": 120
+          },
+          "C_perm_motion": {
+            "nominal": 118,
+            "midpoint": 117,
+            "identified": 118
+          },
+          "C_parent_live": {
+            "nominal": 115,
+            "midpoint": 118,
+            "identified": 115
+          },
+          "C_fixed4": {
+            "nominal": 113,
+            "midpoint": 119,
+            "identified": 119
+          }
+        },
+        "actor_fit_histogram": {
+          "4": 159,
+          "8": 0,
+          "16": 6,
+          "32": 0
+        },
+        "fit_clip_horizons": {
+          "4": 98,
+          "16": 2
+        },
+        "retrospective_best_fixed_by_motion": 356,
+        "selectable_frozen_policy_routing": 351
+      }
+    },
+    "archives": {
+      "motion3h01": {
+        "archive_sha256": "610af72670b9a7e4bc01552ccc2c42a97b557406c2c173758875e77de94dc83f",
+        "ledger_sha256": "dcc7adda4340c7dc3534a53c99e2569fc856abdfbad15d4aa11e5d49fbb5d4a6",
+        "jobs": 90,
+        "evaluations": 84,
+        "active_seconds": 8299.171888538986,
+        "status": "completed"
+      },
+      "weekend01": {
+        "archive_sha256": "ab23a40c2acc05aa31e9411e9b3b15d7c9d0c3142c48c80eff39909676032ff6",
+        "ledger_sha256": "28200fc49caf317ed837cbbddc04603da8fe56fb1736c99e3a6eeb615e719070",
+        "jobs": 135,
+        "evaluations": 126,
+        "active_seconds": 12453.73463591194,
+        "status": "completed"
+      }
+    },
+    "successes_per_variant_scenario": {
+      "C_parent_live": {
+        "nominal": 556,
+        "midpoint": 574,
+        "identified": 571
+      },
+      "C_fixed4": {
+        "nominal": 561,
+        "midpoint": 571,
+        "identified": 574
+      },
+      "C_fixed8": {
+        "nominal": 556,
+        "midpoint": 567,
+        "identified": 571
+      },
+      "C_fixed16": {
+        "nominal": 551,
+        "midpoint": 567,
+        "identified": 568
+      },
+      "C_fixed32": {
+        "nominal": 557,
+        "midpoint": 566,
+        "identified": 572
+      },
+      "D_motion": {
+        "nominal": 554,
+        "midpoint": 569,
+        "identified": 572
+      },
+      "C_perm_motion": {
+        "nominal": 561,
+        "midpoint": 563,
+        "identified": 570
+      }
+    },
+    "effects": {
+      "C_fixed16": {
+        "mean_pp": 0.4761904761904816,
+        "paired_sd_pp": 1.3147908613533557,
+        "exploratory_t95_pp": [
+          -1.156338001402996,
+          2.108718953783959
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 2
+      },
+      "C_parent_live": {
+        "mean_pp": -0.31746031746031067,
+        "paired_sd_pp": 1.4172587551300415,
+        "exploratory_t95_pp": [
+          -2.0772194897190026,
+          1.4422988547983815
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 4
+      },
+      "C_perm_motion": {
+        "mean_pp": 0.05291005291005604,
+        "paired_sd_pp": 0.7340971918260173,
+        "exploratory_t95_pp": [
+          -0.858592001297857,
+          0.964412107117969
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 2
+      },
+      "C_fixed8": {
+        "mean_pp": 0.05291005291005604,
+        "paired_sd_pp": 1.3411419953054613,
+        "exploratory_t95_pp": [
+          -1.612337679021265,
+          1.7181577848413772
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 2
+      },
+      "C_fixed32": {
+        "mean_pp": 5.684341886080802e-15,
+        "paired_sd_pp": 0.8153986776414023,
+        "exploratory_t95_pp": [
+          -1.012451182138153,
+          1.0124511821381645
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 3
+      },
+      "C_fixed4": {
+        "mean_pp": -0.5820105820105794,
+        "paired_sd_pp": 1.3147908613533523,
+        "exploratory_t95_pp": [
+          -2.2145390596040526,
+          1.050517895582894
+        ],
+        "wins": 1,
+        "ties": 1,
+        "losses": 3
+      }
+    }
+  },
+  "3090": {
+    "seeds": {
+      "501": {
+        "completion_percent": {
+          "C_parent_EMA": 90.79754601226995,
+          "C_no_response": 90.79754601226995,
+          "C_response_h4": 92.79141104294479
+        },
+        "counts_per_variant_scenario": {
+          "C_parent_EMA": {
+            "nominal": 290,
+            "identified": 302
+          },
+          "C_no_response": {
+            "nominal": 294,
+            "identified": 298
+          },
+          "C_response_h4": {
+            "nominal": 302,
+            "identified": 303
+          }
+        },
+        "response_relative_reduction_percent": {
+          "h4": 0.814728768157924,
+          "h8": 0.6012301849478763,
+          "h32": -0.008207259035031278
+        }
+      },
+      "505": {
+        "completion_percent": {
+          "C_parent_EMA": 94.1717791411043,
+          "C_no_response": 93.55828220858896,
+          "C_response_h4": 93.25153374233129
+        },
+        "counts_per_variant_scenario": {
+          "C_no_response": {
+            "nominal": 306,
+            "identified": 304
+          },
+          "C_response_h4": {
+            "nominal": 302,
+            "identified": 306
+          },
+          "C_parent_EMA": {
+            "nominal": 306,
+            "identified": 308
+          }
+        },
+        "response_relative_reduction_percent": {
+          "h4": 1.8131251462423226,
+          "h8": 0.8853922774059053,
+          "h32": 0.09586673905590537
+        }
+      },
+      "509": {
+        "completion_percent": {
+          "C_parent_EMA": 91.41104294478528,
+          "C_no_response": 92.02453987730061,
+          "C_response_h4": 92.94478527607362
+        },
+        "counts_per_variant_scenario": {
+          "C_parent_EMA": {
+            "nominal": 295,
+            "identified": 301
+          },
+          "C_no_response": {
+            "nominal": 297,
+            "identified": 303
+          },
+          "C_response_h4": {
+            "nominal": 300,
+            "identified": 306
+          }
+        },
+        "response_relative_reduction_percent": {
+          "h4": 0.5531304346029997,
+          "h8": 0.47857183616460963,
+          "h32": -0.05604618433923125
+        }
+      },
+      "513": {
+        "completion_percent": {
+          "C_parent_EMA": 92.63803680981596,
+          "C_no_response": 92.33128834355828,
+          "C_response_h4": 92.02453987730061
+        },
+        "counts_per_variant_scenario": {
+          "C_no_response": {
+            "nominal": 294,
+            "identified": 308
+          },
+          "C_response_h4": {
+            "nominal": 302,
+            "identified": 298
+          },
+          "C_parent_EMA": {
+            "nominal": 300,
+            "identified": 304
+          }
+        },
+        "response_relative_reduction_percent": {
+          "h4": 0.7310962690296741,
+          "h8": 0.4078283093517321,
+          "h32": 0.009843173967338803
+        }
+      },
+      "517": {
+        "completion_percent": {
+          "C_parent_EMA": 93.71165644171779,
+          "C_no_response": 93.86503067484662,
+          "C_response_h4": 94.1717791411043
+        },
+        "counts_per_variant_scenario": {
+          "C_response_h4": {
+            "nominal": 309,
+            "identified": 305
+          },
+          "C_parent_EMA": {
+            "nominal": 304,
+            "identified": 307
+          },
+          "C_no_response": {
+            "nominal": 305,
+            "identified": 307
+          }
+        },
+        "response_relative_reduction_percent": {
+          "h4": 1.184398195432168,
+          "h8": 0.7027285481554069,
+          "h32": 0.1039053808041146
+        }
+      }
+    },
+    "archives": {
+      "motion3h01": {
+        "archive_sha256": "048888ff6ea5d5c5beee16d81f40aa0d85c37b017d6907f8729eb897c4b3c264",
+        "ledger_sha256": "3fda8ef0d9d9a5a345b5efefabc9d86a95364c2aebfa85c3b714d4a58d5284ab",
+        "jobs": 36,
+        "evaluations": 24,
+        "active_seconds": 8020.675117250998,
+        "status": "completed"
+      },
+      "weekend01": {
+        "archive_sha256": "6bb33402adaba5e1d110ce0856bb2de3e2fbb5f190c09b14bd1bb84584fbae86",
+        "ledger_sha256": "4b4dad7cb3e17720390e686b614cea74f2a43cd37b5c0a21b22c4e047bff5ebb",
+        "jobs": 54,
+        "evaluations": 36,
+        "active_seconds": 12044.305430229986,
+        "status": "completed"
+      }
+    },
+    "successes_per_variant_scenario": {
+      "C_parent_EMA": {
+        "nominal": 1495,
+        "identified": 1522
+      },
+      "C_no_response": {
+        "nominal": 1496,
+        "identified": 1520
+      },
+      "C_response_h4": {
+        "nominal": 1515,
+        "identified": 1518
+      }
+    },
+    "effects": {
+      "C_no_response": {
+        "mean_pp": 0.5214723926380345,
+        "paired_sd_pp": 0.9675957236556741,
+        "exploratory_t95_pp": [
+          -0.679956382155545,
+          1.722901167431614
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 2
+      },
+      "C_parent_EMA": {
+        "mean_pp": 0.49079754601226566,
+        "paired_sd_pp": 1.2804681880209678,
+        "exploratory_t95_pp": [
+          -1.0991137037853136,
+          2.0807087958098447
+        ],
+        "wins": 3,
+        "ties": 0,
+        "losses": 2
+      }
+    }
+  }
+}

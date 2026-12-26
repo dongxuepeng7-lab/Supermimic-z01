@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "as_of_beijing": "2026-11-27",
+  "scope": "按实际日志和已审阅结果整理的研究历程；不把计划、软件检查、父模型导出、重复评估计为新的独立训练实验。",
+  "user_correction": "用户明确说明：5080最新D_v2没有启动。5080此前的CD04经验D已有上传结果，两者必须区分。",
+  "counting_notes": [
+    "训练数指完成一次指定预算的运行，不是模型架构数，也不是彼此独立的随机种子数。后续多轮复用同一父模型。",
+    "评估数指模型×条件×评估重复的单元；一个单元通常包含163段动作。动作段和评估重复不算额外训练种子。",
+    "不计算跨轮总模型数或总评估数：包括父模型复用、重复评估、部分训练及历史任务补评，直接相加会产生误导。",
+    "部分远程结果仅核验review包的日志、指标和哈希记录，不能等同于全部权重已在本地复算。4090部分旧权重已删除。",
+    "以下结果属于开发阶段；原响应test尚未作为正式结果使用，已见动作与已知参数条件也不等同于独立泛化测试。"
+  ],
+  "groups": [
+    [
+      "A0",
+      "名义参数基线",
+      "早期pilot、night及闭环比较已执行"
+    ],
+    [
+      "A",
+      "辨识参数基线",
+      "早期比较及恢复训练已执行"
+    ],
+    [
+      "A+",
+      "与结构模型匹配输入的非结构对照",
+      "冻结数据版及后来的在线版均执行，不能混为同一设置"
+    ],
+    [
+      "B",
+      "显式执行器结构世界模型",
+      "已多轮训练；包含原版及摩擦平滑B_v005"
+    ],
+    [
+      "C",
+      "B基础上的响应监督",
+      "早期CPU标签版、后来的原生GPU标签版及多种强度/时域已执行"
+    ],
+    [
+      "原严格D / C-perm",
+      "通过原校准门槛的窗口选择 / 打乱对照",
+      "做过校准；相关轮次未通过准入，没有完整原方法策略结果"
+    ],
+    [
+      "D_emp / D_v2及各自打乱对照",
+      "分别采用经验响应风险 / 任务梯度可靠性选窗",
+      "D_emp在5080的CD04完成5种子；D_v2仅3090种子513完成，5080未运行"
+    ]
+  ],
+  "stages": [
+    {
+      "id": "01",
+      "title": "辨识资料、动作数据与实验输入",
+      "kind": "已有实测资料整理＋仿真数据准备",
+      "machines": "共享输入 / 3090",
+      "performed": "导入逐关节armature、damping、frictionloss参数；整理8个关节/条件的已有硬件回放记录，比较原参数和辨识参数；修复动作压缩包问题，导入163个真实NPZ动作并生成会话隔离的数据划分。",
+      "scale": "原始仿真响应对：fit400块/23会话，cal116块/7会话，test136块/7会话。test锁定。",
+      "finding": "已有回放支持部分关节误差下降，也保留了左踝滚转变差的结果。数据与参数已可用于训练。",
+      "limit": "这批实测回放是用户提供的历史结果，不是本轮新开展的真机策略实验；缺少完整原始硬件会话，不能宣称独立重新辨识或时序模型消融已经完成。",
+      "sources": [
+        "release/ral/data_readiness.json",
+        "release/ral/manuscript_evidence_20261122.json",
+        "release/ral/sources/joint_parameter_summary_20261120.json"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "pilot01：首轮A0/A/A+/B/C",
+      "kind": "世界模型＋策略预实验",
+      "machines": "4090、5080",
+      "performed": "种子1、2分别训练五组，检查配对初始化、预测误差、响应误差和梯度。",
+      "scale": "10次完整训练；每次200次策略更新、1000次世界模型更新；核验60个检查点哈希。",
+      "finding": "C的32步位置预测明显劣于B；发现响应梯度与前向梯度严重失衡，且长时域扰动标签对幅度敏感。",
+      "limit": "这是小预算预实验，不能据此宣称收敛性能。早期已经包含策略更新，并非只训练世界模型。",
+      "sources": [
+        "release/ral/pilot01_review.json"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "pilot02：降低响应权重与缩短监督窗口",
+      "kind": "超参数诊断＋重新训练",
+      "machines": "4090、5080及本地复核",
+      "performed": "在FP32下比较响应权重和8/32步监督窗口；选C权重1e-4、监督8步、MSE损失、世界模型FP32进行第二轮五组训练。",
+      "scale": "16次候选短诊断，每次120更新；正式pilot02记录为2种子×5组，共10次200策略/1000世界模型更新的训练。",
+      "finding": "恢复了C的前向预测精度；fit响应误差改善，但cal未稳定改善，提示泛化问题尚未解决。",
+      "limit": "开发集已参与配置选择；不能把这轮cal结果当作独立最终测试。",
+      "sources": [
+        "release/ral/pilot02_review.json",
+        "release/ral/pilot02_training_review.json"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "night01及4090重试：扩大候选筛选",
+      "kind": "联合训练＋世界模型专项诊断",
+      "machines": "5080、4090、3090",
+      "performed": "筛选A0/A/A+/B及多种C权重、窗口、Huber设置。5080与4090运行含策略更新的队列；3090运行世界模型专项队列及扰动幅度诊断。",
+      "scale": "5080完成50次训练，另1次超时；4090最初因空间限制0次完成，清理后重试完成52次，另1次超时；3090完成73次世界模型运行＋1项幅度诊断，另1次超时。5080另回传6次运行的12个关键权重文件。",
+      "finding": "没有筛选出已确认有效的C响应泛化设置；4090重试记录中28个C/B筛选配对均未通过既定检查。",
+      "limit": "完成运行数不等于独立方法数。5080部分关键权重已复算，4090重试主要是元数据审阅；训练回报不是闭环完成率。",
+      "sources": [
+        "logs/ral_verification/night01_5080_review_import/night01_5080/status.json",
+        "release/ral/night01_5080_checkpoint_review.json",
+        "release/ral/night01_retry_4090_review_20261122.json",
+        "logs/ral_8h/night01_4090/status.json",
+        "logs/ral_8h/night01_3090/status.json"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "早期闭环评估：确认全零现象",
+      "kind": "既有策略评估＋失败定位",
+      "machines": "5080、3090",
+      "performed": "5080在nominal/identified条件下评估A0/A/A+/B和两个C设置；3090检查EMA/live策略、参考PD及终止原因。",
+      "scale": "5080回传24项pilot＋60项共同评估；3090另完成19项策略诊断。",
+      "finding": "A0/A约80%完成率，早期冻结数据路径的A+/B/C确实出现0完整动作完成；更换EMA为live未恢复。问题涉及A+开始共有的训练路径。",
+      "limit": "历史零值是该版本的真实结果，不可替换；数据覆盖、归一化、训练目标等同时不同，尚未单独归因。",
+      "sources": [
+        "release/ral/closed_loop_5080_review_20261122.json",
+        "release/ral/policy_diagnostic_review_20261122.json"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "recover01：恢复在线策略训练",
+      "kind": "世界模型＋策略恢复实验",
+      "machines": "5080训练、3090独立评估",
+      "performed": "将A+恢复为在线数据、在线归一化和8步前向拟合，与A共同训练；评估完整动作和重复性。",
+      "scale": "种子2/4×A/A+，4个模型；每个1000次策略更新、5000次世界模型更新。",
+      "finding": "A+从历史全零失败恢复到每次约132–136/163段动作完成，开发阶段恢复检查通过。",
+      "limit": "这是训练流程恢复，不是已证明结构、响应监督或窗口选择有优势；多项改动同时发生，A/A+网络和初始化也不完全相同。",
+      "sources": [
+        "release/ral/recovery01_review_20261122.json"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "structure01/02：在线A+与B结构对照",
+      "kind": "结构消融训练",
+      "machines": "4090、5080训练 / 3090评估",
+      "performed": "用在线训练比较输入匹配的A+与结构化B，检查控制能力、前向预测和响应预测。",
+      "scale": "2种子×2组，4个模型；每个1000次策略、5000次世界模型更新。",
+      "finding": "B的cal32步位置预测误差在两种子下降约10.33%和5.32%；主评估中B各少完成1段动作，未展示策略优势。",
+      "limit": "CPU响应后端一致性尚有问题；前向误差改善不等同于闭环收益。",
+      "sources": [
+        "release/ral/structure01_review_20261123.json"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "online_night01：扩大在线A+/B比较",
+      "kind": "多种子联合训练＋重复评估",
+      "machines": "4090、5080、3090",
+      "performed": "在两台训练机上扩大A+/B配对样本；3090对原1000更新模型进行重复闭环评估。",
+      "scale": "4090完成20对/40模型；5080完成11对/22模型；新模型每个5000次策略、25000次世界模型更新。远程124项终点评估；3090完成115项旧模型评估，其中112项构成平衡比较。",
+      "finding": "B的效果随种子和机器变化，两台均出现触发控制下降门槛的配对，没有稳定结构收益。",
+      "limit": "两种更新预算不能混合；旧模型重复评估不算新训练；远程包当时主要含元数据，不能视为所有权重已本地验证。",
+      "sources": [
+        "release/ral/online_night01_review_20261123.json"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "diag01：训练窗口与物理后端诊断",
+      "kind": "时域消融训练＋一致性诊断",
+      "machines": "4090、5080、3090",
+      "performed": "4090比较世界模型拟合窗口8→32；5080比较策略反传窗口32→8；3090比较CPU/GPU以及图执行、普通批处理、单环境执行的响应重复性。",
+      "scale": "4090完成34个模型，8个完整四模型比较块；5080完成36个模型，9个完整比较块；3090复算8280条原始轨迹块。",
+      "finding": "世界模型窗口加长显著降低完成率；策略窗口简单缩短也降低完成率。单环境执行改善重复性，但CPU/GPU一致性问题仍在。",
+      "limit": "两台训练队列因磁盘空间/产物上限停止；部分记录不属于完整比较块。4090后续旧权重被删除，不能假称其未完成诊断已补做。",
+      "sources": [
+        "release/ral/diag01_review_20261124.json"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "mechanism01：自动微分与有限差分机制检查",
+      "kind": "固定模型数值诊断；无新训练",
+      "machines": "5080、3090；4090取消",
+      "performed": "5080对两个冻结模型检查不同扰动幅度下FP32/FP64有限差分与自动微分；3090分析既有失败轨迹。",
+      "scale": "5080诊断约90秒；两台均无新增训练运行。",
+      "finding": "有限幅度非线性和小扰动数值舍入会影响响应比较，不能简单归因于自动微分实现普遍错误。",
+      "limit": "这不是策略性能改进实验；没有证明摩擦是唯一原因。4090因权重删除及机器改作他用，固定批次诊断取消。",
+      "sources": [
+        "release/ral/mechanism01_5080_review_20261124.json",
+        "release/ral/mechanism01_3090_summary_20261124.json"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "intervention01：摩擦平滑与输入精度干预",
+      "kind": "三组配对训练＋后端诊断",
+      "machines": "5080、3090",
+      "performed": "5080比较A+、原B_ref、摩擦平滑B_v005；3090检查输入舍入能否解释CPU/GPU差异。",
+      "scale": "5个完整种子×3组，共15个完整模型；种子521为未完整运行，单独保留。",
+      "finding": "B_v005参考条件平均完成率较B_ref高1.35个百分点，但五种子配对区间跨0。输入舍入未消除物理后端差异。",
+      "limit": "小幅正均值不是稳定优越性；未完整种子不能当成完整对照。",
+      "sources": [
+        "release/ral/intervention01_review_20261125.json"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "stress01 / constraint01：参数条件评估和接触定位",
+      "kind": "既有模型评估＋物理反事实诊断；无新策略训练",
+      "machines": "5080、3090",
+      "performed": "5080评估上一轮15个模型在六种已知参数条件下的表现与重复性；3090比较保留/关闭接触时的后端差异。",
+      "scale": "5080完成180项评估、29340段动作测试；3090完成28项诊断、1344条原始轨迹。",
+      "finding": "B_v005在五种非参考条件平均高0.91个百分点，配对区间跨0。关闭接触后差异大幅减少，定位到接触相关路径。",
+      "limit": "关闭接触改变了物理问题，只能定位，不能作为真实任务修复或成功证据；这些条件不等同于未见参数/真机泛化。",
+      "sources": [
+        "release/ral/stress01_5080_review_20261125.json",
+        "release/ral/constraint01_3090_review_20261125.json"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "cd01：原生GPU响应监督与第一轮窗口训练",
+      "kind": "原生响应采集＋B/C继续训练＋策略窗口对照",
+      "machines": "5080、3090",
+      "performed": "5080用实际训练GPU生成响应标签，比较B_continue与C；3090接收模型，做原D校准、固定8/32步策略分支及闭环评估。",
+      "scale": "5080：5种子×B/C，共10个继续训练模型。3090：5种子×固定8/32，共10个窗口策略分支，完成150项评估。",
+      "finding": "原生C已能训练，但当轮响应梯度相对很弱；原D与C-perm的10个种子/分支组合因校准失败未训练。",
+      "limit": "150项是可执行分支的评估，并不代表原七组全部完成；被阻断的D不是0%完成率。",
+      "sources": [
+        "release/ral/cd01_5080_review_20261125.json",
+        "release/ral/cd01_3090_completion_20261126.json",
+        "logs/ral_cd/cd01_3090/status.json"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "cd02：C的4/8/32步监督比较",
+      "kind": "较长预算B/C配对训练",
+      "machines": "5080、3090",
+      "performed": "5080比较B、C_h4、C_h8；3090比较B、C_h32。共用各自机器的原生标签和配对起点。",
+      "scale": "5080：15个模型、90项评估。3090：10个模型，原队列完成34/60项评估；剩余26项后来在CD04补齐，最终60/60。",
+      "finding": "5080短时响应指标小幅改善，但C_h4/C_h8五条件完成率较B低0.15/0.32个百分点；3090补齐后C_h32较B约高0.05个百分点，区间跨0。原D仍未准入。",
+      "limit": "CD04补评的26项属于本轮历史模型，不可同时计成26项新的CD04模型结果。",
+      "sources": [
+        "release/ral/cd02_5080_review_20261126.json",
+        "release/ral/cd02_3090_review_20261126.json",
+        "release/ral/cd04_full_3090_review_20261127.json"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "cd03_strength：提高C响应梯度强度",
+      "kind": "响应强度消融训练",
+      "machines": "5080",
+      "performed": "比较B、C_h32_cap10、C_h32_cap30，提高响应梯度允许占比，检查此前是否监督太弱。",
+      "scale": "5种子×3组，共15个模型；90项评估。",
+      "finding": "提高上限确实提高实际响应梯度比例，但cap30比cap10平均完成率低0.27个百分点；长时响应误差未得到有意义改善，D仍被阻断。",
+      "limit": "没有证据支持继续单纯加大响应权重或梯度上限。",
+      "sources": [
+        "release/ral/cd03_strength_5080_review_20261126.json"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "cd04_full：强C配置＋经验D完整开发矩阵",
+      "kind": "B/C继续训练＋经验窗口策略消融",
+      "machines": "5080、3090",
+      "performed": "5080比较B_refresh、C_h4_w01、C_h4_w05，并在C父模型上训练D_emp、打乱窗口、固定16/32。3090比较B与C_h4_w05，并补齐CD02旧评估。",
+      "scale": "5080：15个B/C模型＋20个新窗口策略，另有5个无训练live导出；240项评估。3090：10个新B/C模型、60项新模型评估，另完成26项旧模型补评。",
+      "finding": "C_h4_w05短时响应误差有小幅一致改善，但完成率相对B为5080 +0.29、3090 -0.98个百分点。D_emp五条件均值93.96%，打乱93.91%，固定16为94.21%，未建立选窗优势。",
+      "limit": "本轮经验D确实在5080完成，但它不是原严格D；全部原严格8/32区间仍未通过。完成的是本轮开发矩阵，不是整篇论文七组正式实验。",
+      "sources": [
+        "release/ral/cd04_full_5080_review_20261127.json",
+        "release/ral/cd04_full_3090_review_20261127.json"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "dv2_01：按任务梯度可靠性选窗口",
+      "kind": "新校准准则＋冻结世界模型的策略训练",
+      "machines": "仅3090执行；5080未启动",
+      "performed": "3090对五个C父模型校准4/8/16/32步任务梯度可靠性；仅种子513通过，训练固定16、D_v2、打乱窗口三支策略，其余四个种子保留父策略评估。",
+      "scale": "3个新策略，各300次更新；5个父策略导出不算训练。完成40项评估/6520段动作测试；60项因准入失败阻断，missing=0。2026-11-27 18:58结束，约4小时11分。",
+      "finding": "唯一合格种子的D_v2五条件平均完成率与固定16持平，比打乱低1.72个百分点，比未继续训练的父策略低3.56个百分点。",
+      "limit": "只有一个通过准入的种子，不能推断五种子优势。5080仅代码与计划准备完毕，用户确认未运行，不能计入实验结果。",
+      "sources": [
+        "logs/ral_dv2/dv2_01_3090/status.json",
+        "logs/ral_dv2/dv2_01_3090/summary.json",
+        "release/ral/dv2_implementation_20261127.json"
+      ]
+    }
+  ],
+  "not_completed": [
+    "5080的D_v2：用户确认未启动。",
+    "原严格D/C-perm：相关校准未通过，没有形成完整、有效的原方法训练与对照结果。",
+    "统一最终代码、统一预算下，A0/A/A+/B/C/C-perm/D七组的正式独立确认实验。",
+    "完整原始硬件会话上的独立重新辨识、时序模型重拟合和已知参数恢复验证。",
+    "新策略真机部署、独立未见动作/未见执行器条件的完整泛化验证。",
+    "达到目标性能的时间/环境交互量优势、真正减少计算量的窗口效率优势。"
+  ],
+  "evidence_conclusion": "已经完成真实的世界模型训练、策略训练、闭环评估与多类诊断；部分回放、预测指标和训练流程有所改善。但C/D带来稳定闭环策略优势的核心证据仍未建立。",
+  "audited_beijing": "2026-11-27T21:03:09.293248+08:00",
+  "new_gpu_jobs_started_by_this_review": false,
+  "sources_sha256": {
+    "logs/ral_8h/night01_3090/status.json": "80a51ede4316746a1bd882a0510c9d2648ff339d34a58fc2c4d167572b73cc53",
+    "logs/ral_8h/night01_4090/status.json": "48af09e1b8a51d6af24ccdf118190fe07c62242191b49e99c12d43ee6f3db07e",
+    "logs/ral_cd/cd01_3090/status.json": "75eb0a40385d8950aa84178d68d96f9ec43ae27145f81f213434bc0c0149be1f",
+    "logs/ral_dv2/dv2_01_3090/status.json": "c6d9d359864ee62752e339ec11ad1521db0f39ca52664b12796f255fc05ba30b",
+    "logs/ral_dv2/dv2_01_3090/summary.json": "d2522f78c8f9226ec952465b10087ac8f6bcb08259615f96702b0a944010d1fd",
+    "logs/ral_verification/night01_5080_review_import/night01_5080/status.json": "06fa98314c42e9e682c313cb511342d519d35178fc23e35e46d9d72ba18a95ce",
+    "release/ral/cd01_3090_completion_20261126.json": "87822568a4b826d224dc593a430c0deda8948a6b3219ddcd51de2ea5b4e29f77",
+    "release/ral/cd01_5080_review_20261125.json": "cf78f9b2d31dfdd0c7a8e455a63413cf629c6da0a1948885c78a2a70d55d49de",
+    "release/ral/cd02_3090_review_20261126.json": "76a0518771190d44b8d2c9064b29c4ec266a31e809f9d7b828b4ed0a3116d492",
+    "release/ral/cd02_5080_review_20261126.json": "aa668da365d137b25e7395501f271d3a82a776b9d8c642dfe72c70ee9fe6a501",
+    "release/ral/cd03_strength_5080_review_20261126.json": "d94f4173a5d678c62fdfbe274d0f14c48c3b150181e61e7a2cb327335b226a1d",
+    "release/ral/cd04_full_3090_review_20261127.json": "425168fd76496fb5643ac91073094e2c64b271d580315ffb67369f5e44bc013d",
+    "release/ral/cd04_full_5080_review_20261127.json": "afd108af005b1ffa3c37072f163b5619b2aa19ec7399a0910d9a3acd3f5b9f43",
+    "release/ral/closed_loop_5080_review_20261122.json": "2ace1b10a6401648e49b37099ebb647af8bdd1e09280a4bcc0570f54dcb9aead",
+    "release/ral/constraint01_3090_review_20261125.json": "f93ea09988468a427376b4da3f6012c5c4c46fe6fc0e99cd5047e262850c9fdd",
+    "release/ral/data_readiness.json": "1105a36309dac5d2e5da26c3e0bd60ade1265d13a3908ff3610e5581dcd5c7e6",
+    "release/ral/diag01_review_20261124.json": "711c838ec9875e90984af78f76a585f80122a51a22743806fa0dcdc1098bf636",
+    "release/ral/dv2_implementation_20261127.json": "9871ad942a40ba83c8978374eb9eb92d63a32eef065782d8dee49cf89383940c",
+    "release/ral/intervention01_review_20261125.json": "e6310ca3d2bd034ed57fd13c8b756fafab2e25e7ff5504dd03719ca4629dff36",
+    "release/ral/manuscript_evidence_20261122.json": "9755e51060aaf5d005596623ef0fe9d47a87b8a2485bd581585204cc4a314339",
+    "release/ral/mechanism01_3090_summary_20261124.json": "649628616893eb7e60dcd97cbc0de9ce04a76ea3e53f720e0baea30abae40a9c",
+    "release/ral/mechanism01_5080_review_20261124.json": "494d0795ec7da8d064abb27fee163c49deb35f7bf8d6f770923964ba02fe0da4",
+    "release/ral/night01_5080_checkpoint_review.json": "3473b6a351e697e0879cbb438c7b9246e1bfb23f32321aa4b7330170362d3b3a",
+    "release/ral/night01_retry_4090_review_20261122.json": "20018cb82c5319bf63e3f7b89ebf3bf4741dbd1fa2c6b4034558037d163f8e8e",
+    "release/ral/online_night01_review_20261123.json": "75e2d8d44ae0436edebb33faafd164e96261f96d1fe63f6a2d8fafac7a465ae9",
+    "release/ral/pilot01_review.json": "c41e2db39d8740bc7f7139b151f242f89440a962e9c26c688d55353d40e46f2a",
+    "release/ral/pilot02_review.json": "854053a22c7608bc5e1a5a614597962cd66a06257459a1b4453a3baebd40c3fe",
+    "release/ral/pilot02_training_review.json": "a7a797bb9522fdfbd015058d5c71f27ab340cdcfb50a68a04a9a2c6080728b2f",
+    "release/ral/policy_diagnostic_review_20261122.json": "369ab1f459f6957a133752fcdf9cf2de1ffadede34eaf1030e156d82cff53cd7",
+    "release/ral/recovery01_review_20261122.json": "fa9a0817dd40977f0aaea3f28954691cdda0aa6db3f18b7dc2fc845ab9e74f19",
+    "release/ral/sources/joint_parameter_summary_20261120.json": "8f1026f156a79d8c51be9426b0fa5e763fc5b1c1779fcf239ca5649055d65b7d",
+    "release/ral/stress01_5080_review_20261125.json": "c8e498004422cac897f5fb09dc2344dd738a119fcf694b7d72dbcee1c76e2261",
+    "release/ral/structure01_review_20261123.json": "8d0e81159507cf7d6748bc289db64e4d7319d011ec034b697d4aff559733ec85"
+  }
+}

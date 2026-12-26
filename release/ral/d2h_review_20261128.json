@@ -1,0 +1,1414 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-28",
+  "archive": "$HOME/Downloads/d2h_01_5080_review.tar.gz",
+  "archive_sha256": "32c6650a4d579bb7d8c3499409d85e7bab563a8d1a06d124ed3bf69738cde48d",
+  "archive_checksum_verified": true,
+  "cohorts": {
+    "3090": {
+      "status": "completed",
+      "active_seconds": 6535.439268826973,
+      "completed_evaluations": 24,
+      "episodes": 3912,
+      "means_percent": {
+        "C_parent_live": 92.51533742331289,
+        "D_v2_u50": 91.77914110429448,
+        "C_fixed16_u50": 92.14723926380368,
+        "C_perm_v2_u50": 93.49693251533742
+      },
+      "completion_percent": {
+        "C_parent_live": {
+          "nominal": 91.41104294478528,
+          "midpoint": 93.86503067484662,
+          "armature_nominal": 90.1840490797546,
+          "damping_nominal": 93.86503067484662,
+          "frictionloss_nominal": 93.25153374233129,
+          "identified": 93.86503067484662
+        },
+        "D_v2_u50": {
+          "nominal": 90.1840490797546,
+          "midpoint": 92.63803680981596,
+          "armature_nominal": 90.79754601226993,
+          "damping_nominal": 92.63803680981596,
+          "frictionloss_nominal": 92.63803680981596,
+          "identified": 90.79754601226993
+        },
+        "C_fixed16_u50": {
+          "nominal": 92.02453987730061,
+          "midpoint": 92.02453987730061,
+          "armature_nominal": 92.02453987730061,
+          "damping_nominal": 91.41104294478528,
+          "frictionloss_nominal": 93.25153374233129,
+          "identified": 93.86503067484662
+        },
+        "C_perm_v2_u50": {
+          "nominal": 93.25153374233129,
+          "midpoint": 94.47852760736197,
+          "armature_nominal": 93.25153374233129,
+          "damping_nominal": 93.86503067484662,
+          "frictionloss_nominal": 92.63803680981596,
+          "identified": 93.86503067484662
+        }
+      },
+      "paired_effects": {
+        "50": {
+          "C_fixed16_u50": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -0.3680981595091993
+              }
+            ],
+            "mean_pp": -0.3680981595091993,
+            "sample_sd_pp": null
+          },
+          "C_perm_v2_u50": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -1.7177914110429442
+              }
+            ],
+            "mean_pp": -1.7177914110429442,
+            "sample_sd_pp": null
+          },
+          "C_parent_live": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -0.7361963190184013
+              }
+            ],
+            "mean_pp": -0.7361963190184013,
+            "sample_sd_pp": null
+          }
+        }
+      },
+      "primary_updates": 50,
+      "pairing_verified": true,
+      "weights_in_returned_review": true,
+      "finished_beijing": "2026-11-27T23:22:15.795712+08:00"
+    },
+    "5080": {
+      "status": "completed",
+      "active_seconds": 4261.734517995967,
+      "completed_evaluations": 42,
+      "episodes": 6846,
+      "means_percent": {
+        "C_parent_live": 92.76073619631902,
+        "D_v2_u150": 92.39263803680981,
+        "C_fixed16_u150": 92.26993865030676,
+        "C_perm_v2_u150": 93.25153374233129,
+        "D_v2_u50": 91.77914110429448,
+        "C_fixed16_u50": 92.76073619631902,
+        "C_perm_v2_u50": 93.12883435582822
+      },
+      "completion_percent": {
+        "C_parent_live": {
+          "nominal": 91.41104294478528,
+          "midpoint": 94.47852760736197,
+          "armature_nominal": 90.1840490797546,
+          "damping_nominal": 93.86503067484662,
+          "frictionloss_nominal": 93.86503067484662,
+          "identified": 93.86503067484662
+        },
+        "D_v2_u150": {
+          "nominal": 90.1840490797546,
+          "midpoint": 93.86503067484662,
+          "armature_nominal": 92.02453987730061,
+          "damping_nominal": 93.25153374233129,
+          "frictionloss_nominal": 92.63803680981596,
+          "identified": 92.02453987730061
+        },
+        "C_fixed16_u150": {
+          "nominal": 92.63803680981596,
+          "midpoint": 93.86503067484662,
+          "armature_nominal": 89.57055214723927,
+          "damping_nominal": 92.63803680981596,
+          "frictionloss_nominal": 92.63803680981596,
+          "identified": 93.25153374233129
+        },
+        "C_perm_v2_u150": {
+          "nominal": 92.02453987730061,
+          "midpoint": 94.47852760736197,
+          "armature_nominal": 92.02453987730061,
+          "damping_nominal": 95.0920245398773,
+          "frictionloss_nominal": 92.63803680981596,
+          "identified": 93.25153374233129
+        },
+        "D_v2_u50": {
+          "nominal": 91.41104294478528,
+          "midpoint": 92.63803680981596,
+          "armature_nominal": 91.41104294478528,
+          "damping_nominal": 91.41104294478528,
+          "frictionloss_nominal": 92.02453987730061,
+          "identified": 92.02453987730061
+        },
+        "C_fixed16_u50": {
+          "nominal": 91.41104294478528,
+          "midpoint": 93.86503067484662,
+          "armature_nominal": 92.02453987730061,
+          "damping_nominal": 92.63803680981596,
+          "frictionloss_nominal": 93.86503067484662,
+          "identified": 93.86503067484662
+        },
+        "C_perm_v2_u50": {
+          "nominal": 90.79754601226993,
+          "midpoint": 94.47852760736197,
+          "armature_nominal": 93.25153374233129,
+          "damping_nominal": 94.47852760736197,
+          "frictionloss_nominal": 92.63803680981596,
+          "identified": 93.86503067484662
+        }
+      },
+      "paired_effects": {
+        "50": {
+          "C_fixed16_u50": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -0.9815950920245371
+              }
+            ],
+            "mean_pp": -0.9815950920245371,
+            "sample_sd_pp": null
+          },
+          "C_perm_v2_u50": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -1.349693251533742
+              }
+            ],
+            "mean_pp": -1.349693251533742,
+            "sample_sd_pp": null
+          },
+          "C_parent_live": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -0.9815950920245371
+              }
+            ],
+            "mean_pp": -0.9815950920245371,
+            "sample_sd_pp": null
+          }
+        },
+        "150": {
+          "C_fixed16_u150": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": 0.12269938650306358
+              }
+            ],
+            "mean_pp": 0.12269938650306358,
+            "sample_sd_pp": null
+          },
+          "C_perm_v2_u150": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -0.8588957055214734
+              }
+            ],
+            "mean_pp": -0.8588957055214734,
+            "sample_sd_pp": null
+          },
+          "C_parent_live": {
+            "n": 1,
+            "per_seed": [
+              {
+                "seed": 513,
+                "difference_pp": -0.3680981595092021
+              }
+            ],
+            "mean_pp": -0.3680981595092021,
+            "sample_sd_pp": null
+          }
+        }
+      },
+      "primary_updates": 150,
+      "pairing_verified": true,
+      "weights_in_returned_review": false,
+      "finished_beijing": "2026-11-27T22:50:35.797560+08:00"
+    }
+  },
+  "old_selector_comparative_audit": {
+    "501": {
+      "old_status": "blocked_selector_validation",
+      "fit": {
+        "coverage": 0.19435229625447015,
+        "supported_sessions": 6,
+        "selected_risk": 0.7905963522989486,
+        "fixed_risks": [
+          0.9659567852594164,
+          1.0009647897652938,
+          1.0173387359762762,
+          0.8373125045646282
+        ],
+        "best_fixed_risk": 0.8373125045646282,
+        "expected_permutation_risk": 0.8945169202638835,
+        "sign_agreement": 0.70218253968254,
+        "histogram": [
+          0.03333333333333333,
+          0.06666666666666667,
+          0.23333333333333334,
+          0.6666666666666666
+        ],
+        "rows": [
+          {
+            "session": "dance1_subject2",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "dance1_subject3",
+            "total": 24,
+            "valid": 4,
+            "coverage": 0.16666666666666666
+          },
+          {
+            "session": "dance2_subject2",
+            "total": 12,
+            "valid": 2,
+            "coverage": 0.16666666666666666
+          },
+          {
+            "session": "dance2_subject4",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          },
+          {
+            "session": "dance2_subject5",
+            "total": 8,
+            "valid": 2,
+            "coverage": 0.25
+          },
+          {
+            "session": "fallAndGetUp1_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "fallAndGetUp2_subject2",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          },
+          {
+            "session": "fight1_subject3",
+            "total": 20,
+            "valid": 2,
+            "coverage": 0.1
+          },
+          {
+            "session": "fight1_subject5",
+            "total": 24,
+            "valid": 3,
+            "coverage": 0.125
+          },
+          {
+            "session": "fightAndSports1_subject1",
+            "total": 20,
+            "valid": 2,
+            "coverage": 0.1
+          },
+          {
+            "session": "jumps1_subject5",
+            "total": 32,
+            "valid": 6,
+            "coverage": 0.1875
+          },
+          {
+            "session": "run1_subject2",
+            "total": 16,
+            "valid": 1,
+            "coverage": 0.0625
+          },
+          {
+            "session": "run2_subject1",
+            "total": 20,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "run2_subject4",
+            "total": 24,
+            "valid": 2,
+            "coverage": 0.08333333333333333
+          },
+          {
+            "session": "sprint1_subject2",
+            "total": 44,
+            "valid": 7,
+            "coverage": 0.1590909090909091
+          },
+          {
+            "session": "walk1_subject1",
+            "total": 12,
+            "valid": 2,
+            "coverage": 0.16666666666666666
+          },
+          {
+            "session": "walk1_subject5",
+            "total": 28,
+            "valid": 2,
+            "coverage": 0.07142857142857142
+          },
+          {
+            "session": "walk2_subject1",
+            "total": 20,
+            "valid": 5,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk2_subject3",
+            "total": 16,
+            "valid": 2,
+            "coverage": 0.125
+          },
+          {
+            "session": "walk3_subject1",
+            "total": 32,
+            "valid": 5,
+            "coverage": 0.15625
+          },
+          {
+            "session": "walk3_subject2",
+            "total": 20,
+            "valid": 1,
+            "coverage": 0.05
+          },
+          {
+            "session": "walk3_subject3",
+            "total": 8,
+            "valid": 2,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk4_subject1",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      },
+      "cal": {
+        "coverage": 0.25487012987012986,
+        "supported_sessions": 3,
+        "selected_risk": 0.8793049694235143,
+        "fixed_risks": [
+          1.0239654622874341,
+          0.9953293842377288,
+          0.8856398153856763,
+          0.7427179606284812
+        ],
+        "best_fixed_risk": 0.7427179606284812,
+        "expected_permutation_risk": 0.8217359737278587,
+        "sign_agreement": 0.7094135802469136,
+        "histogram": [
+          0.08333333333333333,
+          0.0,
+          0.3888888888888889,
+          0.5277777777777778
+        ],
+        "rows": [
+          {
+            "session": "dance2_subject1",
+            "total": 8,
+            "valid": 1,
+            "coverage": 0.125
+          },
+          {
+            "session": "fightAndSports1_subject4",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "jumps1_subject1",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "jumps1_subject2",
+            "total": 32,
+            "valid": 8,
+            "coverage": 0.25
+          },
+          {
+            "session": "sprint1_subject4",
+            "total": 44,
+            "valid": 18,
+            "coverage": 0.4090909090909091
+          },
+          {
+            "session": "walk3_subject4",
+            "total": 20,
+            "valid": 10,
+            "coverage": 0.5
+          },
+          {
+            "session": "walk3_subject5",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      }
+    },
+    "505": {
+      "old_status": "blocked_selector_validation",
+      "fit": {
+        "coverage": 0.10064699792960663,
+        "supported_sessions": 7,
+        "selected_risk": 0.8610819896548735,
+        "fixed_risks": [
+          1.0195229360627243,
+          0.9833401860321521,
+          0.9598996043932607,
+          0.9216774910548345
+        ],
+        "best_fixed_risk": 0.9216774910548345,
+        "expected_permutation_risk": 0.9523719609272866,
+        "sign_agreement": 0.748538961038961,
+        "histogram": [
+          0.20512820512820512,
+          0.07692307692307693,
+          0.15384615384615385,
+          0.5641025641025641
+        ],
+        "rows": [
+          {
+            "session": "dance1_subject2",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "dance1_subject3",
+            "total": 24,
+            "valid": 5,
+            "coverage": 0.20833333333333334
+          },
+          {
+            "session": "dance2_subject2",
+            "total": 12,
+            "valid": 1,
+            "coverage": 0.08333333333333333
+          },
+          {
+            "session": "dance2_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "dance2_subject5",
+            "total": 8,
+            "valid": 1,
+            "coverage": 0.125
+          },
+          {
+            "session": "fallAndGetUp1_subject4",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "fallAndGetUp2_subject2",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "fight1_subject3",
+            "total": 20,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "fight1_subject5",
+            "total": 24,
+            "valid": 3,
+            "coverage": 0.125
+          },
+          {
+            "session": "fightAndSports1_subject1",
+            "total": 20,
+            "valid": 1,
+            "coverage": 0.05
+          },
+          {
+            "session": "jumps1_subject5",
+            "total": 32,
+            "valid": 4,
+            "coverage": 0.125
+          },
+          {
+            "session": "run1_subject2",
+            "total": 16,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "run2_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "run2_subject4",
+            "total": 24,
+            "valid": 1,
+            "coverage": 0.041666666666666664
+          },
+          {
+            "session": "sprint1_subject2",
+            "total": 44,
+            "valid": 11,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk1_subject1",
+            "total": 12,
+            "valid": 1,
+            "coverage": 0.08333333333333333
+          },
+          {
+            "session": "walk1_subject5",
+            "total": 28,
+            "valid": 1,
+            "coverage": 0.03571428571428571
+          },
+          {
+            "session": "walk2_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk2_subject3",
+            "total": 16,
+            "valid": 1,
+            "coverage": 0.0625
+          },
+          {
+            "session": "walk3_subject1",
+            "total": 32,
+            "valid": 8,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk3_subject2",
+            "total": 20,
+            "valid": 2,
+            "coverage": 0.1
+          },
+          {
+            "session": "walk3_subject3",
+            "total": 8,
+            "valid": 1,
+            "coverage": 0.125
+          },
+          {
+            "session": "walk4_subject1",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      },
+      "cal": {
+        "coverage": 0.07946428571428572,
+        "supported_sessions": 3,
+        "selected_risk": 0.8421421484041662,
+        "fixed_risks": [
+          0.9551064787697658,
+          0.8989010080131776,
+          0.8775550556149618,
+          0.8321358819703586
+        ],
+        "best_fixed_risk": 0.8321358819703586,
+        "expected_permutation_risk": 0.871500616308841,
+        "sign_agreement": 0.6979797979797979,
+        "histogram": [
+          0.05263157894736842,
+          0.42105263157894735,
+          0.10526315789473684,
+          0.42105263157894735
+        ],
+        "rows": [
+          {
+            "session": "dance2_subject1",
+            "total": 8,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "fightAndSports1_subject4",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "jumps1_subject1",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "jumps1_subject2",
+            "total": 32,
+            "valid": 5,
+            "coverage": 0.15625
+          },
+          {
+            "session": "sprint1_subject4",
+            "total": 44,
+            "valid": 11,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk3_subject4",
+            "total": 20,
+            "valid": 3,
+            "coverage": 0.15
+          },
+          {
+            "session": "walk3_subject5",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      }
+    },
+    "509": {
+      "old_status": "blocked_selector_validation",
+      "fit": {
+        "coverage": 0.19744141727837383,
+        "supported_sessions": 13,
+        "selected_risk": 0.7661263531906347,
+        "fixed_risks": [
+          0.9896755890035411,
+          0.974414369435826,
+          0.8657780558015689,
+          0.8133341075278606
+        ],
+        "best_fixed_risk": 0.8133341075278606,
+        "expected_permutation_risk": 0.83546114033259,
+        "sign_agreement": 0.7760989010989009,
+        "histogram": [
+          0.04838709677419355,
+          0.016129032258064516,
+          0.20967741935483872,
+          0.7258064516129032
+        ],
+        "rows": [
+          {
+            "session": "dance1_subject2",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          },
+          {
+            "session": "dance1_subject3",
+            "total": 24,
+            "valid": 4,
+            "coverage": 0.16666666666666666
+          },
+          {
+            "session": "dance2_subject2",
+            "total": 12,
+            "valid": 3,
+            "coverage": 0.25
+          },
+          {
+            "session": "dance2_subject4",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "dance2_subject5",
+            "total": 8,
+            "valid": 2,
+            "coverage": 0.25
+          },
+          {
+            "session": "fallAndGetUp1_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "fallAndGetUp2_subject2",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "fight1_subject3",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "fight1_subject5",
+            "total": 24,
+            "valid": 1,
+            "coverage": 0.041666666666666664
+          },
+          {
+            "session": "fightAndSports1_subject1",
+            "total": 20,
+            "valid": 1,
+            "coverage": 0.05
+          },
+          {
+            "session": "jumps1_subject5",
+            "total": 32,
+            "valid": 7,
+            "coverage": 0.21875
+          },
+          {
+            "session": "run1_subject2",
+            "total": 16,
+            "valid": 4,
+            "coverage": 0.25
+          },
+          {
+            "session": "run2_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "run2_subject4",
+            "total": 24,
+            "valid": 2,
+            "coverage": 0.08333333333333333
+          },
+          {
+            "session": "sprint1_subject2",
+            "total": 44,
+            "valid": 9,
+            "coverage": 0.20454545454545456
+          },
+          {
+            "session": "walk1_subject1",
+            "total": 12,
+            "valid": 4,
+            "coverage": 0.3333333333333333
+          },
+          {
+            "session": "walk1_subject5",
+            "total": 28,
+            "valid": 4,
+            "coverage": 0.14285714285714285
+          },
+          {
+            "session": "walk2_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk2_subject3",
+            "total": 16,
+            "valid": 5,
+            "coverage": 0.3125
+          },
+          {
+            "session": "walk3_subject1",
+            "total": 32,
+            "valid": 6,
+            "coverage": 0.1875
+          },
+          {
+            "session": "walk3_subject2",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk3_subject3",
+            "total": 8,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "walk4_subject1",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      },
+      "cal": {
+        "coverage": 0.20819805194805197,
+        "supported_sessions": 4,
+        "selected_risk": 0.9948051243119265,
+        "fixed_risks": [
+          1.0973873924979927,
+          1.0328325104487999,
+          1.0396920200680093,
+          0.9869280370001559
+        ],
+        "best_fixed_risk": 0.9869280370001559,
+        "expected_permutation_risk": 1.0122377220452714,
+        "sign_agreement": 0.7010912698412699,
+        "histogram": [
+          0.0,
+          0.03225806451612903,
+          0.45161290322580644,
+          0.5161290322580645
+        ],
+        "rows": [
+          {
+            "session": "dance2_subject1",
+            "total": 8,
+            "valid": 3,
+            "coverage": 0.375
+          },
+          {
+            "session": "fightAndSports1_subject4",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "jumps1_subject1",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "jumps1_subject2",
+            "total": 32,
+            "valid": 7,
+            "coverage": 0.21875
+          },
+          {
+            "session": "sprint1_subject4",
+            "total": 44,
+            "valid": 16,
+            "coverage": 0.36363636363636365
+          },
+          {
+            "session": "walk3_subject4",
+            "total": 20,
+            "valid": 5,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk3_subject5",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      }
+    },
+    "513": {
+      "old_status": "ready",
+      "fit": {
+        "coverage": 0.19392057218144174,
+        "supported_sessions": 13,
+        "selected_risk": 0.7496726933677662,
+        "fixed_risks": [
+          0.9402081016348969,
+          0.9089489943948289,
+          0.85043629020262,
+          0.7840191238875127
+        ],
+        "best_fixed_risk": 0.7840191238875127,
+        "expected_permutation_risk": 0.8033747293447591,
+        "sign_agreement": 0.7567496229260936,
+        "histogram": [
+          0.04411764705882353,
+          0.029411764705882353,
+          0.1323529411764706,
+          0.7941176470588235
+        ],
+        "rows": [
+          {
+            "session": "dance1_subject2",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          },
+          {
+            "session": "dance1_subject3",
+            "total": 24,
+            "valid": 7,
+            "coverage": 0.2916666666666667
+          },
+          {
+            "session": "dance2_subject2",
+            "total": 12,
+            "valid": 4,
+            "coverage": 0.3333333333333333
+          },
+          {
+            "session": "dance2_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "dance2_subject5",
+            "total": 8,
+            "valid": 5,
+            "coverage": 0.625
+          },
+          {
+            "session": "fallAndGetUp1_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "fallAndGetUp2_subject2",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "fight1_subject3",
+            "total": 20,
+            "valid": 1,
+            "coverage": 0.05
+          },
+          {
+            "session": "fight1_subject5",
+            "total": 24,
+            "valid": 3,
+            "coverage": 0.125
+          },
+          {
+            "session": "fightAndSports1_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "jumps1_subject5",
+            "total": 32,
+            "valid": 6,
+            "coverage": 0.1875
+          },
+          {
+            "session": "run1_subject2",
+            "total": 16,
+            "valid": 1,
+            "coverage": 0.0625
+          },
+          {
+            "session": "run2_subject1",
+            "total": 20,
+            "valid": 3,
+            "coverage": 0.15
+          },
+          {
+            "session": "run2_subject4",
+            "total": 24,
+            "valid": 1,
+            "coverage": 0.041666666666666664
+          },
+          {
+            "session": "sprint1_subject2",
+            "total": 44,
+            "valid": 17,
+            "coverage": 0.38636363636363635
+          },
+          {
+            "session": "walk1_subject1",
+            "total": 12,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "walk1_subject5",
+            "total": 28,
+            "valid": 3,
+            "coverage": 0.10714285714285714
+          },
+          {
+            "session": "walk2_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk2_subject3",
+            "total": 16,
+            "valid": 4,
+            "coverage": 0.25
+          },
+          {
+            "session": "walk3_subject1",
+            "total": 32,
+            "valid": 4,
+            "coverage": 0.125
+          },
+          {
+            "session": "walk3_subject2",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk3_subject3",
+            "total": 8,
+            "valid": 1,
+            "coverage": 0.125
+          },
+          {
+            "session": "walk4_subject1",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      },
+      "cal": {
+        "coverage": 0.2720779220779221,
+        "supported_sessions": 4,
+        "selected_risk": 0.8971763097502916,
+        "fixed_risks": [
+          0.9334716798632472,
+          0.937499193138057,
+          0.8701138498837824,
+          0.7807957975690392
+        ],
+        "best_fixed_risk": 0.7807957975690392,
+        "expected_permutation_risk": 0.814128371925149,
+        "sign_agreement": 0.7951388888888888,
+        "histogram": [
+          0.05,
+          0.05,
+          0.2,
+          0.7
+        ],
+        "rows": [
+          {
+            "session": "dance2_subject1",
+            "total": 8,
+            "valid": 3,
+            "coverage": 0.375
+          },
+          {
+            "session": "fightAndSports1_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "jumps1_subject1",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          },
+          {
+            "session": "jumps1_subject2",
+            "total": 32,
+            "valid": 4,
+            "coverage": 0.125
+          },
+          {
+            "session": "sprint1_subject4",
+            "total": 44,
+            "valid": 9,
+            "coverage": 0.20454545454545456
+          },
+          {
+            "session": "walk3_subject4",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk3_subject5",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      }
+    },
+    "517": {
+      "old_status": "blocked_selector_validation",
+      "fit": {
+        "coverage": 0.14952475061170714,
+        "supported_sessions": 8,
+        "selected_risk": 0.8351244462281902,
+        "fixed_risks": [
+          1.039953588500637,
+          0.9729787239115236,
+          0.9358390803503855,
+          1.0850842548433686
+        ],
+        "best_fixed_risk": 0.9358390803503855,
+        "expected_permutation_risk": 1.0289066174301158,
+        "sign_agreement": 0.7877810846560848,
+        "histogram": [
+          0.023809523809523808,
+          0.14285714285714285,
+          0.2619047619047619,
+          0.5714285714285714
+        ],
+        "rows": [
+          {
+            "session": "dance1_subject2",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "dance1_subject3",
+            "total": 24,
+            "valid": 7,
+            "coverage": 0.2916666666666667
+          },
+          {
+            "session": "dance2_subject2",
+            "total": 12,
+            "valid": 1,
+            "coverage": 0.08333333333333333
+          },
+          {
+            "session": "dance2_subject4",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "dance2_subject5",
+            "total": 8,
+            "valid": 1,
+            "coverage": 0.125
+          },
+          {
+            "session": "fallAndGetUp1_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "fallAndGetUp2_subject2",
+            "total": 4,
+            "valid": 2,
+            "coverage": 0.5
+          },
+          {
+            "session": "fight1_subject3",
+            "total": 20,
+            "valid": 1,
+            "coverage": 0.05
+          },
+          {
+            "session": "fight1_subject5",
+            "total": 24,
+            "valid": 3,
+            "coverage": 0.125
+          },
+          {
+            "session": "fightAndSports1_subject1",
+            "total": 20,
+            "valid": 2,
+            "coverage": 0.1
+          },
+          {
+            "session": "jumps1_subject5",
+            "total": 32,
+            "valid": 7,
+            "coverage": 0.21875
+          },
+          {
+            "session": "run1_subject2",
+            "total": 16,
+            "valid": 1,
+            "coverage": 0.0625
+          },
+          {
+            "session": "run2_subject1",
+            "total": 20,
+            "valid": 2,
+            "coverage": 0.1
+          },
+          {
+            "session": "run2_subject4",
+            "total": 24,
+            "valid": 3,
+            "coverage": 0.125
+          },
+          {
+            "session": "sprint1_subject2",
+            "total": 44,
+            "valid": 9,
+            "coverage": 0.20454545454545456
+          },
+          {
+            "session": "walk1_subject1",
+            "total": 12,
+            "valid": 2,
+            "coverage": 0.16666666666666666
+          },
+          {
+            "session": "walk1_subject5",
+            "total": 28,
+            "valid": 4,
+            "coverage": 0.14285714285714285
+          },
+          {
+            "session": "walk2_subject1",
+            "total": 20,
+            "valid": 4,
+            "coverage": 0.2
+          },
+          {
+            "session": "walk2_subject3",
+            "total": 16,
+            "valid": 1,
+            "coverage": 0.0625
+          },
+          {
+            "session": "walk3_subject1",
+            "total": 32,
+            "valid": 5,
+            "coverage": 0.15625
+          },
+          {
+            "session": "walk3_subject2",
+            "total": 20,
+            "valid": 2,
+            "coverage": 0.1
+          },
+          {
+            "session": "walk3_subject3",
+            "total": 8,
+            "valid": 1,
+            "coverage": 0.125
+          },
+          {
+            "session": "walk4_subject1",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      },
+      "cal": {
+        "coverage": 0.1359577922077922,
+        "supported_sessions": 2,
+        "selected_risk": 0.8222106373431286,
+        "fixed_risks": [
+          0.9397009101507974,
+          0.9156035832987461,
+          0.7772518017712008,
+          0.7457538196966551
+        ],
+        "best_fixed_risk": 0.7457538196966551,
+        "expected_permutation_risk": 0.8453644631546856,
+        "sign_agreement": 0.6628205128205129,
+        "histogram": [
+          0.0,
+          0.5555555555555556,
+          0.16666666666666666,
+          0.2777777777777778
+        ],
+        "rows": [
+          {
+            "session": "dance2_subject1",
+            "total": 8,
+            "valid": 2,
+            "coverage": 0.25
+          },
+          {
+            "session": "fightAndSports1_subject4",
+            "total": 4,
+            "valid": 1,
+            "coverage": 0.25
+          },
+          {
+            "session": "jumps1_subject1",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "jumps1_subject2",
+            "total": 32,
+            "valid": 5,
+            "coverage": 0.15625
+          },
+          {
+            "session": "sprint1_subject4",
+            "total": 44,
+            "valid": 13,
+            "coverage": 0.29545454545454547
+          },
+          {
+            "session": "walk3_subject4",
+            "total": 20,
+            "valid": 0,
+            "coverage": 0.0
+          },
+          {
+            "session": "walk3_subject5",
+            "total": 4,
+            "valid": 0,
+            "coverage": 0.0
+          }
+        ],
+        "weighting": "equal supported sessions; >=3 quality-valid blocks/session; permutation expectation over same scoring rows"
+      }
+    }
+  },
+  "parent_cross_device_difference_pp": {
+    "nominal": 0.0,
+    "midpoint": 0.6134969325153463,
+    "armature_nominal": 0.0,
+    "damping_nominal": 0.0,
+    "frictionloss_nominal": 0.6134969325153321,
+    "identified": 0.0
+  },
+  "source_hashes": {
+    "logs/ral_d2h/d2h_01_3090/status.json": "a90696249c95bfd87135b15e152ef49c26a71bcb9d270cc56c74cb4aaf9ea8b9",
+    "logs/ral_d2h/d2h_01_3090/summary.json": "afa08e54e0e4d29bfc28d9428c4d55f099b80aae62c7e2aabc0e3308be561322",
+    "logs/ral_imports/d2h_01_5080_review/d2h_01_5080/status.json": "c8c79264aa9a2fff1fe2ae39b98a075bdcfeedc3e92a0f7b679d6634c35dbcb6",
+    "logs/ral_imports/d2h_01_5080_review/d2h_01_5080/summary.json": "d139bedc846f6efeb65482e373fe6cd9a91009b5a69a973d8ead7ef1f69934ea"
+  },
+  "conclusions": [
+    "Both two-hour campaigns complete;5080primary150-updateD+0.12270pp versusfixed16, -0.85890pp versuspermutation, -0.36810pp versusparent. No established D advantage.",
+    "Old selector fit/cal ranking reversal is evidence of weak selector generalization, not proof of sole cause of policy failure.",
+    "Same-parent evaluations differ across devices; small effects require multi-seed paired reporting and numerical repeat checks. Cross-device differences may include numerical/backend effects, not hardware causality.",
+    "Returned review contains records/hashes but no weights;5080weight content not independently recomputed locally."
+  ],
+  "formal_results": false,
+  "response_test_accessed": false
+}

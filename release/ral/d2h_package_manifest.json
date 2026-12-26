@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "two_hour_D_continuation_with_common3090inputs",
+  "files": {
+    "tools/ral_d2h.py": "a614e55d5e6260725478df56628881b57eaa8e782fa113626794b5186583bb66",
+    "tools/ral_d2h_worker.py": "ee8a74b626c4f9bd33521be1619ccb69072dc5bd5b0d62fde38045aa32f64c61",
+    "tools/ral_dv2_worker.py": "11ae75ac93355eafa83ddecb79118ac3a4435c5a1e09f21e8ecc6079e9ddb915",
+    "tools/ral_dv2_math.py": "81654e383417327c303f36d06756bd8732b7c00cdc1a087e1832dc81e2e46fce",
+    "configs/ral/d_two_hour_v1.json": "b01aea5d4008fcd5409701bdb9a9fc0231e9c196beee5c71ea0734ea14a2df78",
+    "scripts/ral_3090_d2h.sh": "b3d317a685bbea42357ba16eaefe8a2ca6d434ee5f3a3fbb56b79238d1149d96",
+    "scripts/ral_5080_d2h.sh": "e96cffae163c522ce8c77e034689c3405eeda70b1e411d6191772245dc71af06",
+    "tests/test_ral_d2h.py": "e831f8f15d6402dfcd174ffd091c270ace3b95ac3b6da8f0c09c4bbcfd49ddce",
+    "docs/ral_d2h_20261127.txt": "0288b6b160f270afdb6c2cb906a4752654f556d56c04d7a6504362fc0ed90c28",
+    "data/ral_d2h_inputs_v1/labels/cal.npz": "e1dd4012fe6514b7d01d31b9fc5601c65f9ad83d22ed131d74ff9d89b1d44d25",
+    "data/ral_d2h_inputs_v1/labels/fit.npz": "4aa767890f8a0a03f229236bf56de2de6cb1d23f154d590cb400b55bd5e43bdc",
+    "data/ral_d2h_inputs_v1/labels/manifest.json": "0fd82159209c85263dcffa00dffe07190f97345b982c6d614e7ce6e5bc03bdee",
+    "data/ral_d2h_inputs_v1/manifest.json": "1f72c52e25e96e0e9d62f873a753530de681e8fc6a57195cbb0cd348dbd5d909",
+    "data/ral_d2h_inputs_v1/parent.pt": "f0fcf27fcfc9e22698bae0397831976b648b6cbf0a412fef6f42cf2bb229dd94",
+    "data/ral_d2h_inputs_v1/selector/fit_assignment.npz": "7f0926101b46457362631453d81727003bf0ff2208b1bfbfa61cc15a18a314a8",
+    "data/ral_d2h_inputs_v1/selector/selector.json": "03172a65814fc4d312a810a5fd9ae593a3dd3c7431b7f44d0d668ec7501f4dd2",
+    "data/ral_d2h_inputs_v1/source_config.json": "6b1b49c478784d175e4e5284d59048ed36819bf848f0c8881490aefb1962b4fc"
+  },
+  "source_seed": 513,
+  "source_device": "3090",
+  "gpu_training_included": false,
+  "formal_results": false
+}

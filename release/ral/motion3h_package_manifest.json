@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "three_hour_C_and_motion_conditioned_D",
+  "files": {
+    "tools/ral_motion3h.py": "33919f3e8e6e5b88541ee559afd0b625bb2b5050fe2e9de2ef9ea050ddf0ac05",
+    "tools/ral_motion3h_joint.py": "3077ea300fdc13df8b4fd4f40dcae6ebe3a5dd9bfc59382f1e190c1ab0d2031e",
+    "tools/ral_motion3h_math.py": "37c676ddd85d18949065cd8bedcdf090c2e0f29bf727c70305001bb2d17e66a0",
+    "tools/ral_motion3h_pairs.py": "0cd489ccdce5ae05c1c9d895cda1951b3406abdc486a88d49c3067550bb18e07",
+    "tools/ral_motion3h_worker.py": "9c60a08ed6c9c67f12f2d5055d0af35ac4bfce9e7bbc8cbc747e66877c4290f2",
+    "configs/ral/motion_three_hour_v1.json": "145ee8d5f62b7102f149b7c70d995d0b7ffc71fc1d60be1fbe7c08156005ae6b",
+    "scripts/ral_3090_motion3h.sh": "078b7bb1427941e64cdca8b552e5f43427af1907e7033498fae932d07346dce4",
+    "scripts/ral_5080_motion3h.sh": "5c5aed3c37c92097caaf53756cb520443617fd18fc521d09d05dc892e41a993a",
+    "tests/test_ral_motion3h.py": "1d6625bf53a9b626f93142af271fd949d34e88a77d69e000bab8781770311484",
+    "docs/ral_motion3h_20261128.txt": "326640c24efe6fa479e781d35f9f066fdab59e248f3ca4fbbe794ffc33894e03",
+    "release/ral/install_ral_motion3h_20261128.sh": "4091f745d0122de09bbfcb7a2ff0f044616251e884643c786d4d30b00e48adcd"
+  },
+  "requires_complete_remote_d9_source": true,
+  "new_scientific_results_included": false
+}

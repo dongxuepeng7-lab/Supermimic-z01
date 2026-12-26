@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "stage": "d9_crossfit_task_direction_v1",
+  "hours": 9,
+  "shutdown_reserve_seconds": 180,
+  "min_free_gib": 15,
+  "max_output_gib": 30,
+  "job_timeout_hours": 2,
+  "seeds": [
+    501,
+    505,
+    509,
+    513,
+    517
+  ],
+  "machines": {
+    "3090": {
+      "seeds": [
+        501,
+        505
+      ]
+    },
+    "5080": {
+      "seeds": [
+        501,
+        505,
+        509,
+        513,
+        517
+      ]
+    }
+  },
+  "horizons": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "variants": [
+    "C_fixed4",
+    "C_fixed8",
+    "C_fixed16",
+    "C_fixed32",
+    "D_cf",
+    "C_perm_cf"
+  ],
+  "training": {
+    "batch_size": 64,
+    "lr": 1e-05,
+    "log_every": 10,
+    "trust_penalty": 0.1,
+    "trust_scale_rad": 0.01,
+    "max_action_drift_rad": 0.02,
+    "anchor": "every fit state, including selector-rejected rows; no cal/test optimization",
+    "gradient_clip": 1.0,
+    "iterations": 150
+  },
+  "labels": {
+    "reference_horizon": 64,
+    "blocks_per_clip": 6,
+    "pre_roll": 20,
+    "directions": 6,
+    "epsilons_rad": [
+      0.002,
+      0.004
+    ],
+    "imag_batch": 16,
+    "direction_design": "four first-Adam-step directions from fit-only averaged H4/H8/H16/H32 objectives plus two random directions",
+    "direction_fit_batch": 64
+  },
+  "quality": {
+    "derivative_floor": 0.01,
+    "max_noise_fraction": 0.25,
+    "max_scale_disagreement": 0.5,
+    "min_valid_directions": 3
+  },
+  "selector": {
+    "ridges": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "prediction_margin": 0.05,
+    "risk_fit_cap": 20.0,
+    "min_fit_rows": 50,
+    "min_fit_sessions": 4,
+    "min_cal_sessions": 4,
+    "min_cal_blocks_per_session": 3,
+    "min_cal_coverage": 0.2,
+    "max_cal_relative_error": 0.9,
+    "min_cal_sign_agreement": 0.6,
+    "min_relative_gain": 0.05,
+    "min_horizon_blocks": 10,
+    "fallback": "fit-only best fixed horizon; alias existing matched fixed control, never a successful adaptive D"
+  },
+  "evaluation": {
+    "primary_scenarios": [
+      "nominal",
+      "midpoint",
+      "armature_nominal",
+      "damping_nominal",
+      "frictionloss_nominal"
+    ],
+    "scenarios": [
+      "nominal",
+      "midpoint",
+      "armature_nominal",
+      "damping_nominal",
+      "frictionloss_nominal",
+      "identified"
+    ],
+    "scope": "Common archived3090parents; fresh labels generated on each device. Five independent parent seeds on5080, two cross-device replications on3090. Development motions and known actuator endpoints; no pooling GPUs.",
+    "repeat_parent_scenarios": [
+      "nominal",
+      "midpoint"
+    ]
+  },
+  "inputs": "data/ral_d9_inputs_v1",
+  "input_manifest_sha256": "027b8f9a5b825eea11bf59f59d9eb9defcdc0bb7f76afa1d19b2aed606bafa2f",
+  "required_existing_files_sha256": {
+    "tools/ral_cd.py": "c849f9f41e566aa955f1b2a3717d37b9915539d51ec3a40e6000bbad190edc80",
+    "tools/ral_cd_worker.py": "30dce398bee66273767075dfd7786f03dec0906006d62838951316b097ca657c",
+    "tools/ral_stress_eval.py": "6a1db6a31ba6dd4f778190f4bfa474c40314a3d1af58b5d7bdb404a450c7194b",
+    "tools/ral_eight_hour.py": "d870640d156fd83555799e46610c4bd09cbd4e74e2c07ef0711ac331bacc738e",
+    "tools/ral_eight_hour_worker.py": "44e7b15d8418858340e461c57173603e0b22314bb54252e74a1640d02c5bf21d",
+    "tools/ral_policy_diagnose.py": "413e44d9cbf19dea3dcc2224b8c44199b3ce7d7639e3feb2f1e76d72623ddd6b",
+    "tools/ral_prior_diagnose.py": "6d935a4ae15ccccaa34bab0d5d2561909fd0129bbfa3d8adb27dde1ab42c779f",
+    "tools/ral_structure.py": "037601aa99db7204d8ae351c894501ca08497cd030a55664adaf6ead8bdebee0",
+    "tools/ral_recovery.py": "cc63c154acebb3e1cdc5e1be4f68a2822cb208da7db736da40a5fb6bc70892ba",
+    "tools/ral_validation_six_hour.py": "70e0fff97292eadb2da3fdc82a2af7e9376a1129e1fc2dae1da231621959ca5c",
+    "tools/ral_intervention.py": "837be33425ae117ecbd1de5e895d62ad497aaf9b74bea303d702caf6874b3651",
+    "tools/ral_online_night.py": "2aacb6a438a5f5d94ca8878c1171cf5c644a6f13e8c05bb13f9bd19c72d41b48",
+    "configs/ral/cd_native_v1.json": "f97072cc5ef39e557747bc158fc855f7d722f214f87765a6292f0679ce20ad04",
+    "configs/ral/validation_six_hour_v1.json": "eed0b9e96903abb66173b2f225983a69344ed70f1ee33d7c97e4682c5414a497",
+    "release/ral/stress_models_v1.json": "70315056d864682d88c7f3751da91ab995122648c8f86b9132896b5f64fc9dc8",
+    "pyproject.toml": "8317603450caa277cf36f3255bcfceaa1725029125d56a237dbaea4e7f404075",
+    "uv.lock": "5115525597b58cfadaeae1885fc66ec977bda1e96dd15966bd2f8fa82f956565",
+    "tools/ral_cd_nine_hour.py": "4ad2009d5dadc47378da7eb0627fb1a493ac43dc1f7d4c1b2f1b3b01b2c6beac",
+    "configs/ral/cd_nine_hour_v1.json": "e1712701fe3fce79cb54e8dc849e3625c7201d0cd222dce0bc03c622505e84f9",
+    "scripts/ral_3090_cd9.sh": "21c997c5533c03dd58019de4a083995661bc63787be032d1976448df8936cd9e",
+    "scripts/ral_5080_cd9.sh": "ae6f45de88a7ea23ddb23c5700270c0283210c71a8a2a51b7c8508efd01fc758",
+    "tools/ral_cd_full_night.py": "a7f7b4685568b0618bc94520e865034a43682264f2686487ac6eff0f152627ed"
+  },
+  "formal_results": false,
+  "response_test_accessed": false,
+  "checkpoint_selection": "Single prespecified150-update checkpoint in every arm",
+  "gate_semantics": "D_cf must outperform best fixed and expected permutation risk on fit OOF and independent cal. If not, report fallback aliases; do not relax gates or claim adaptive evidence."
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "stage": "dv2_task_gradient_v1",
+  "hours": 9,
+  "shutdown_reserve_seconds": 120,
+  "min_free_gib": 15,
+  "max_output_gib": 50,
+  "job_timeout_hours": 2,
+  "seeds": [
+    501,
+    505,
+    509,
+    513,
+    517
+  ],
+  "horizons": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "variants": [
+    "C_fixed4",
+    "C_fixed8",
+    "C_fixed16",
+    "C_fixed32",
+    "D_v2",
+    "C_perm_v2"
+  ],
+  "sources": {
+    "3090": {
+      "session": "cd04_full_3090",
+      "status_sha256": "078279e4dec9ddc36e616ce061cf7568ab88975a648326a301851fe7dbc60dfd",
+      "parents": {
+        "501": {
+          "run": "jobs/s501_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "e89e0d9fe58f4121734f6787af023b95a562bc2f91a92e596b3cfd077ab86287",
+          "split": "jobs/s501_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "99b1da868cab4d17e223c78e130b232144ce8173bed3c4495680b28dc5908715"
+        },
+        "505": {
+          "run": "jobs/s505_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "1267d94d9685eccd964d71822ab381ff4e39065514d7e98aa0c1603823de78a3",
+          "split": "jobs/s505_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "de476b9f838d5b234b54c05d3b04fbc7c426dc1d67e7f0ecd0dbb016c2bd6d7e"
+        },
+        "509": {
+          "run": "jobs/s509_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "44323e4d814523b335b74fbf5ad0e46fe0f071860b94a77a1d4680e67d7e3023",
+          "split": "jobs/s509_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "99d276bffbf32a2cd5265f699d292852657f0fc5eaf2d925272d2572f78b8693"
+        },
+        "513": {
+          "run": "jobs/s513_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "f0fcf27fcfc9e22698bae0397831976b648b6cbf0a412fef6f42cf2bb229dd94",
+          "split": "jobs/s513_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "f3dbe1820af805744bfebfe71fe8409c0de8376b15b4d0fedefd0c6a3a8b94b6"
+        },
+        "517": {
+          "run": "jobs/s517_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "b7e3f2f88a1124cb6fbb4c77f66a42081ec87db40227ee7b96caaa4cd314a8b4",
+          "split": "jobs/s517_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "e137d43da6c3dfb893eace841235c8124710a7caf7dcc8faf4ddddc7a7d9035f"
+        }
+      }
+    },
+    "5080": {
+      "session": "cd04_full_5080",
+      "status_sha256": "58cc7906fc5703583fb45230e04c289d6cbd499b2b37e4c5360643f1b00323e9",
+      "parents": {
+        "501": {
+          "run": "jobs/s501_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "1a75623f267e3061f7de53654e9f0d1ddd0f0c28eb9c99eb4c9da4b72d2c810d",
+          "split": "jobs/s501_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "62e1f21988810871bfb7f116412e928da0c9b685a52151c4d56d5aa66786664f"
+        },
+        "505": {
+          "run": "jobs/s505_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "2ac37f4cfe61574b789271e1b6482d831384f3920d12e73b507ee23af38e789d",
+          "split": "jobs/s505_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "9f4bbb2e04a24e3c7ac6711a278c10710f5cbd8f0fd0d4533ec7c067726eccc7"
+        },
+        "509": {
+          "run": "jobs/s509_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "46a3bae4217935bb1b06f44882460af592a0e08750a33d057adb5d0a36d81bec",
+          "split": "jobs/s509_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "c8f78e144813b85cdc05fa7508a950706cc6ab14ee1f50445d1ef27a4d4f6439"
+        },
+        "513": {
+          "run": "jobs/s513_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "d3d1ee0d801bc372cd3fb35efb22d24d59ed849b3f7b2e7bc7f159fb358de953",
+          "split": "jobs/s513_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "d4ea1b7a487dcfc075235eee3d12735f7ae812da0607cd664d2b7810be137bf1"
+        },
+        "517": {
+          "run": "jobs/s517_train_C_h4_w05/attempt01/run",
+          "checkpoint_sha256": "0d5bfd1a9e4c62bbdd8fd938765f90ba7e71a9b6fb354a3e178ab9b72addf603",
+          "split": "jobs/s517_native_pairs/attempt01/pairs/manifest.json",
+          "split_sha256": "b85007eae3bdf60ae43bd6d0ccb640ee9c06840ce2b21c9b34d0cfd14fa22619"
+        }
+      }
+    }
+  },
+  "required_code_sha256": "074066ce1317a622cf62ba636836bae1a314bdc9138dcda6b4ca04704950b69d",
+  "required_existing_files_sha256": {
+    "tools/ral_cd.py": "c849f9f41e566aa955f1b2a3717d37b9915539d51ec3a40e6000bbad190edc80",
+    "tools/ral_cd_worker.py": "30dce398bee66273767075dfd7786f03dec0906006d62838951316b097ca657c",
+    "tools/ral_stress_eval.py": "6a1db6a31ba6dd4f778190f4bfa474c40314a3d1af58b5d7bdb404a450c7194b",
+    "tools/ral_eight_hour.py": "d870640d156fd83555799e46610c4bd09cbd4e74e2c07ef0711ac331bacc738e",
+    "tools/ral_eight_hour_worker.py": "44e7b15d8418858340e461c57173603e0b22314bb54252e74a1640d02c5bf21d",
+    "tools/ral_policy_diagnose.py": "413e44d9cbf19dea3dcc2224b8c44199b3ce7d7639e3feb2f1e76d72623ddd6b",
+    "tools/ral_prior_diagnose.py": "6d935a4ae15ccccaa34bab0d5d2561909fd0129bbfa3d8adb27dde1ab42c779f",
+    "tools/ral_structure.py": "037601aa99db7204d8ae351c894501ca08497cd030a55664adaf6ead8bdebee0",
+    "tools/ral_recovery.py": "cc63c154acebb3e1cdc5e1be4f68a2822cb208da7db736da40a5fb6bc70892ba",
+    "tools/ral_validation_six_hour.py": "70e0fff97292eadb2da3fdc82a2af7e9376a1129e1fc2dae1da231621959ca5c",
+    "tools/ral_intervention.py": "837be33425ae117ecbd1de5e895d62ad497aaf9b74bea303d702caf6874b3651",
+    "tools/ral_online_night.py": "2aacb6a438a5f5d94ca8878c1171cf5c644a6f13e8c05bb13f9bd19c72d41b48",
+    "configs/ral/cd_native_v1.json": "f97072cc5ef39e557747bc158fc855f7d722f214f87765a6292f0679ce20ad04",
+    "configs/ral/validation_six_hour_v1.json": "eed0b9e96903abb66173b2f225983a69344ed70f1ee33d7c97e4682c5414a497",
+    "release/ral/stress_models_v1.json": "70315056d864682d88c7f3751da91ab995122648c8f86b9132896b5f64fc9dc8",
+    "pyproject.toml": "8317603450caa277cf36f3255bcfceaa1725029125d56a237dbaea4e7f404075",
+    "uv.lock": "5115525597b58cfadaeae1885fc66ec977bda1e96dd15966bd2f8fa82f956565",
+    "tools/ral_cd_nine_hour.py": "4ad2009d5dadc47378da7eb0627fb1a493ac43dc1f7d4c1b2f1b3b01b2c6beac",
+    "configs/ral/cd_nine_hour_v1.json": "e1712701fe3fce79cb54e8dc849e3625c7201d0cd222dce0bc03c622505e84f9",
+    "scripts/ral_3090_cd9.sh": "21c997c5533c03dd58019de4a083995661bc63787be032d1976448df8936cd9e",
+    "scripts/ral_5080_cd9.sh": "ae6f45de88a7ea23ddb23c5700270c0283210c71a8a2a51b7c8508efd01fc758",
+    "tools/ral_cd_full_night.py": "a7f7b4685568b0618bc94520e865034a43682264f2686487ac6eff0f152627ed"
+  },
+  "formal_results": false,
+  "response_test_accessed": false,
+  "labels": {
+    "reference_horizon": 64,
+    "blocks_per_clip": 4,
+    "pre_roll": 20,
+    "directions": 3,
+    "epsilons_rad": [
+      0.002,
+      0.004
+    ],
+    "imag_batch": 16
+  },
+  "quality": {
+    "derivative_floor": 0.01,
+    "max_noise_fraction": 0.25,
+    "max_scale_disagreement": 0.5,
+    "min_valid_directions": 2
+  },
+  "selector": {
+    "ridge": 0.1,
+    "max_predicted_relative_error": 0.9,
+    "max_cal_relative_error": 0.9,
+    "min_cal_sign_agreement": 0.6,
+    "min_cal_coverage": 0.2,
+    "min_cal_sessions": 4,
+    "min_cal_blocks_per_session": 3,
+    "min_fit_accepted": 50,
+    "min_fit_horizon_blocks": 10
+  },
+  "training": {
+    "iterations": 300,
+    "batch_size": 64,
+    "lr": 1e-05,
+    "log_every": 25,
+    "trust_penalty": 0.01,
+    "trust_scale_rad": 0.01,
+    "max_action_drift_rad": 0.02
+  },
+  "evaluation": {
+    "scenarios": [
+      "identified",
+      "nominal",
+      "midpoint",
+      "armature_nominal",
+      "damping_nominal",
+      "frictionloss_nominal"
+    ],
+    "primary_scenarios": [
+      "nominal",
+      "midpoint",
+      "armature_nominal",
+      "damping_nominal",
+      "frictionloss_nominal"
+    ],
+    "episodes_per_cell": 163,
+    "weights": {
+      "all_arms_and_parent": "live FP32"
+    },
+    "scope": "Known actuator endpoints/interpolation, seen training motions; not hardware/unseen motion validation",
+    "machine_scenarios": {
+      "5080": [
+        "identified",
+        "nominal",
+        "midpoint",
+        "armature_nominal",
+        "damping_nominal",
+        "frictionloss_nominal"
+      ],
+      "3090": [
+        "nominal",
+        "midpoint",
+        "armature_nominal",
+        "damping_nominal",
+        "frictionloss_nominal"
+      ]
+    }
+  },
+  "scope": "Development finite-direction task-gradient selector, not original certified D. Shared FP32 live actors, frozen parent WM/critic, shared masks and dense32 computation. No result guarantee. No test access.",
+  "roles": {
+    "3090": "Five independent native calibrations; eligible seeds train C_fixed16/D_v2/C_perm_v2 from3090 parents, with live parent and100 declared five-nonreference-condition evaluations. Optional later independent5080 handoff evaluation.",
+    "5080": "Five native-label/selector calibrations; six matched actor arms per eligible seed; parentlive controls; fixed evaluation matrix; model handoff."
+  },
+  "machine_variants": {
+    "5080": [
+      "C_fixed4",
+      "C_fixed8",
+      "C_fixed16",
+      "C_fixed32",
+      "D_v2",
+      "C_perm_v2"
+    ],
+    "3090": [
+      "C_fixed16",
+      "D_v2",
+      "C_perm_v2"
+    ]
+  }
+}

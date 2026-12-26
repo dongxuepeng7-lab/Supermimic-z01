@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-27",
+  "cpu_tests": 13,
+  "cpu_tests_passed": true,
+  "native_smoke": "logs/ral_dv2/smoke_labels02/manifest.json",
+  "control_smoke": "logs/ral_dv2/smoke_controls01",
+  "smoke_is_experiment_evidence": false,
+  "frozen_tensors_verified": true,
+  "all_six_branches_changed_actor": true,
+  "exact_sample_and_compute_pairing": true,
+  "six_arm_gpu_smoke": {
+    "updates_per_arm": 2,
+    "batch_size": 8
+  },
+  "design": "release/ral/d_v2_design_20261127.json",
+  "config": "configs/ral/dv2_task_gradient_v1.json",
+  "new_training_code_files": [
+    "tools/ral_dv2.py",
+    "tools/ral_dv2_math.py",
+    "tools/ral_dv2_worker.py"
+  ],
+  "status": "implementation_validated",
+  "evaluator_smoke": "logs/ral_dv2/smoke_controls01/D_v2/evaluation_smoke.json",
+  "local_execution_record": "logs/ral_dv2/dv2_01_3090/status.json",
+  "default_modes": {
+    "3090": "full",
+    "5080": "full"
+  },
+  "declared_evaluation_cells": {
+    "3090": 100,
+    "5080": 210
+  },
+  "native_smoke_ad_fd_relative_errors": [
+    0.00358853698708117,
+    0.0074264840222895145,
+    0.01606924645602703
+  ],
+  "native_smoke_wall_seconds": 44.99793291091919,
+  "implementation_sha256": {
+    "tools/ral_dv2.py": "816dc82144321f5ccc7d7da876fb7a3570bf09187cd9706692a41321d25d8e05",
+    "tools/ral_dv2_math.py": "81654e383417327c303f36d06756bd8732b7c00cdc1a087e1832dc81e2e46fce",
+    "tools/ral_dv2_worker.py": "11ae75ac93355eafa83ddecb79118ac3a4435c5a1e09f21e8ecc6079e9ddb915",
+    "configs/ral/dv2_task_gradient_v1.json": "6b1b49c478784d175e4e5284d59048ed36819bf848f0c8881490aefb1962b4fc"
+  }
+}

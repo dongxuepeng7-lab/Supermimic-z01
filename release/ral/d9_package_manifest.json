@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "nine_hour_crossfit_D_candidate",
+  "source_parent_device": "3090",
+  "seeds": [
+    501,
+    505,
+    509,
+    513,
+    517
+  ],
+  "files": {
+    "tools/ral_d9.py": "59b97623824b7ee3d475a50f32535d18b8d54af1aa13e88a0bb06d2ead474714",
+    "tools/ral_d9_worker.py": "f49598e815d18f7e1c4d5b96a76d9fbc83e0f89c3fc4e083873d89661c8895a2",
+    "tools/ral_d9_math.py": "9ca08fe903d15f4b181dc43f1c6abd5c6d1c95f2fd2cdd22f78596c99bb7b6fd",
+    "tools/ral_dv2_worker.py": "11ae75ac93355eafa83ddecb79118ac3a4435c5a1e09f21e8ecc6079e9ddb915",
+    "tools/ral_dv2_math.py": "81654e383417327c303f36d06756bd8732b7c00cdc1a087e1832dc81e2e46fce",
+    "configs/ral/d_nine_hour_v1.json": "6a0d93d7e887b62784a657dde9b396ca1c105ba1f7bd119474f61e09dc1b2695",
+    "scripts/ral_3090_d9.sh": "50d015d71106a402d5e98ec67ae0f516c18cef357cd17e1bf88e5aef0413c6e3",
+    "scripts/ral_5080_d9.sh": "08f9f0c5f025dbe387a986fcb2ce405825e3227bfb8f99c5011e37c92b3c8b31",
+    "tests/test_ral_d9.py": "f1b7586372599d069a9740004e12a04076bd90c6e9601093173f0770024fe03a",
+    "docs/ral_d9_20261128.txt": "978bbc30967fe9b4d82eef78e54aa34a8dbc5f50fd1df7fc1943d041d9486e26",
+    "data/ral_d9_inputs_v1/manifest.json": "027b8f9a5b825eea11bf59f59d9eb9defcdc0bb7f76afa1d19b2aed606bafa2f",
+    "data/ral_d9_inputs_v1/s501/parent.pt": "e89e0d9fe58f4121734f6787af023b95a562bc2f91a92e596b3cfd077ab86287",
+    "data/ral_d9_inputs_v1/s501/split.json": "99b1da868cab4d17e223c78e130b232144ce8173bed3c4495680b28dc5908715",
+    "data/ral_d9_inputs_v1/s505/parent.pt": "1267d94d9685eccd964d71822ab381ff4e39065514d7e98aa0c1603823de78a3",
+    "data/ral_d9_inputs_v1/s505/split.json": "de476b9f838d5b234b54c05d3b04fbc7c426dc1d67e7f0ecd0dbb016c2bd6d7e",
+    "data/ral_d9_inputs_v1/s509/parent.pt": "44323e4d814523b335b74fbf5ad0e46fe0f071860b94a77a1d4680e67d7e3023",
+    "data/ral_d9_inputs_v1/s509/split.json": "99d276bffbf32a2cd5265f699d292852657f0fc5eaf2d925272d2572f78b8693",
+    "data/ral_d9_inputs_v1/s513/parent.pt": "f0fcf27fcfc9e22698bae0397831976b648b6cbf0a412fef6f42cf2bb229dd94",
+    "data/ral_d9_inputs_v1/s513/split.json": "f3dbe1820af805744bfebfe71fe8409c0de8376b15b4d0fedefd0c6a3a8b94b6",
+    "data/ral_d9_inputs_v1/s517/parent.pt": "b7e3f2f88a1124cb6fbb4c77f66a42081ec87db40227ee7b96caaa4cd314a8b4",
+    "data/ral_d9_inputs_v1/s517/split.json": "e137d43da6c3dfb893eace841235c8124710a7caf7dcc8faf4ddddc7a7d9035f"
+  },
+  "new_training_results_included": false,
+  "formal_results": false
+}

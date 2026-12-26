@@ -1,0 +1,400 @@
+{
+  "3090": {
+    "status": "completed",
+    "source_sha256": "d7a57890e5769298e5a68ae8d3c5bfb6745f2e91e80493cbb8f63b5b0104cb56",
+    "seeds": [
+      501,
+      505,
+      509,
+      513,
+      517
+    ],
+    "completed_cells": 90,
+    "stage": "lock9_frozen_parameter_sensitivity",
+    "scope": "all",
+    "scored_clips": 163,
+    "raw_episodes": 14670,
+    "finished_beijing": "2026-11-29T06:52:12+08:00",
+    "active_seconds": 23997.805080799968,
+    "point_estimates": {
+      "C_parent_EMA": {
+        "success": 4551,
+        "n": 4890,
+        "percent": 93.06748466257669,
+        "seed_sd_pp": 1.1045784683686246,
+        "condition_success": {
+          "armature_nominal": 1505,
+          "damping_nominal": 1524,
+          "frictionloss_nominal": 1522
+        },
+        "n_per_condition": 1630
+      },
+      "C_no_response": {
+        "success": 4547,
+        "n": 4890,
+        "percent": 92.98568507157465,
+        "seed_sd_pp": 1.2472761294050656,
+        "condition_success": {
+          "armature_nominal": 1504,
+          "damping_nominal": 1524,
+          "frictionloss_nominal": 1519
+        },
+        "n_per_condition": 1630
+      },
+      "C_response_h4": {
+        "success": 4560,
+        "n": 4890,
+        "percent": 93.25153374233129,
+        "seed_sd_pp": 0.9887055013197191,
+        "condition_success": {
+          "armature_nominal": 1509,
+          "damping_nominal": 1528,
+          "frictionloss_nominal": 1523
+        },
+        "n_per_condition": 1630
+      }
+    },
+    "target": "C_response_h4",
+    "paired": {
+      "C_parent_EMA": {
+        "mean_pp": 0.18404907975460122,
+        "paired_sd_pp": 1.3417688918056645,
+        "exploratory_t95_pp": [
+          -1.4819770469915665,
+          1.850075206500769
+        ],
+        "seed_net_success": {
+          "501": 10,
+          "505": -3,
+          "509": 16,
+          "513": -18,
+          "517": 4
+        },
+        "seed_effects_pp": {
+          "501": 1.0224948875255624,
+          "505": -0.3067484662576687,
+          "509": 1.6359918200408998,
+          "513": -1.8404907975460123,
+          "517": 0.40899795501022496
+        },
+        "paired_gains": 88,
+        "paired_losses": 79,
+        "condition_net_success": {
+          "armature_nominal": 4,
+          "damping_nominal": 4,
+          "frictionloss_nominal": 1
+        }
+      },
+      "C_no_response": {
+        "mean_pp": 0.2658486707566462,
+        "paired_sd_pp": 1.1649264105215635,
+        "exploratory_t95_pp": [
+          -1.1805985136416735,
+          1.7122958551549656
+        ],
+        "seed_net_success": {
+          "501": 18,
+          "505": 4,
+          "509": 4,
+          "513": -14,
+          "517": 1
+        },
+        "seed_effects_pp": {
+          "501": 1.8404907975460123,
+          "505": 0.40899795501022496,
+          "509": 0.40899795501022496,
+          "513": -1.4314928425357873,
+          "517": 0.10224948875255624
+        },
+        "paired_gains": 111,
+        "paired_losses": 98,
+        "condition_net_success": {
+          "armature_nominal": 5,
+          "damping_nominal": 4,
+          "frictionloss_nominal": 4
+        }
+      }
+    }
+  },
+  "5080": {
+    "status": "completed",
+    "source_sha256": "efe4b8e31db4ca330899e56a899d91cb6ec28edc62b88cace42c922929b6adee",
+    "seeds": [
+      501,
+      505,
+      509,
+      513,
+      517
+    ],
+    "completed_cells": 210,
+    "stage": "lock9_frozen_parameter_sensitivity",
+    "scope": "selector_holdout",
+    "scored_clips": 63,
+    "raw_episodes": 34230,
+    "finished_beijing": "2026-11-29T05:51:06+08:00",
+    "active_seconds": 19884.345195602975,
+    "point_estimates": {
+      "C_parent_live": {
+        "success": 1703,
+        "n": 1890,
+        "percent": 90.1058201058201,
+        "seed_sd_pp": 3.3909936918866332,
+        "condition_success": {
+          "armature_nominal": 561,
+          "damping_nominal": 571,
+          "frictionloss_nominal": 571
+        },
+        "n_per_condition": 630
+      },
+      "C_fixed4": {
+        "success": 1707,
+        "n": 1890,
+        "percent": 90.31746031746032,
+        "seed_sd_pp": 3.1834093029611292,
+        "condition_success": {
+          "armature_nominal": 570,
+          "damping_nominal": 567,
+          "frictionloss_nominal": 570
+        },
+        "n_per_condition": 630
+      },
+      "C_fixed8": {
+        "success": 1695,
+        "n": 1890,
+        "percent": 89.68253968253968,
+        "seed_sd_pp": 3.514637633753024,
+        "condition_success": {
+          "armature_nominal": 561,
+          "damping_nominal": 567,
+          "frictionloss_nominal": 567
+        },
+        "n_per_condition": 630
+      },
+      "C_fixed16": {
+        "success": 1695,
+        "n": 1890,
+        "percent": 89.68253968253968,
+        "seed_sd_pp": 3.504667010447559,
+        "condition_success": {
+          "armature_nominal": 558,
+          "damping_nominal": 568,
+          "frictionloss_nominal": 569
+        },
+        "n_per_condition": 630
+      },
+      "C_fixed32": {
+        "success": 1703,
+        "n": 1890,
+        "percent": 90.1058201058201,
+        "seed_sd_pp": 2.803483977087612,
+        "condition_success": {
+          "armature_nominal": 566,
+          "damping_nominal": 570,
+          "frictionloss_nominal": 567
+        },
+        "n_per_condition": 630
+      },
+      "D_motion": {
+        "success": 1697,
+        "n": 1890,
+        "percent": 89.78835978835978,
+        "seed_sd_pp": 4.019074923774167,
+        "condition_success": {
+          "armature_nominal": 562,
+          "damping_nominal": 566,
+          "frictionloss_nominal": 569
+        },
+        "n_per_condition": 630
+      },
+      "C_perm_motion": {
+        "success": 1699,
+        "n": 1890,
+        "percent": 89.8941798941799,
+        "seed_sd_pp": 3.5562089976521656,
+        "condition_success": {
+          "armature_nominal": 566,
+          "damping_nominal": 563,
+          "frictionloss_nominal": 570
+        },
+        "n_per_condition": 630
+      }
+    },
+    "target": "D_motion",
+    "paired": {
+      "C_parent_live": {
+        "mean_pp": -0.31746031746031744,
+        "paired_sd_pp": 1.5011916358847732,
+        "exploratory_t95_pp": [
+          -2.181435926010265,
+          1.54651529108963
+        ],
+        "seed_net_success": {
+          "501": -1,
+          "505": -7,
+          "509": -6,
+          "513": 1,
+          "517": 7
+        },
+        "seed_effects_pp": {
+          "501": -0.26455026455026454,
+          "505": -1.8518518518518519,
+          "509": -1.5873015873015872,
+          "513": 0.26455026455026454,
+          "517": 1.8518518518518519
+        },
+        "paired_gains": 28,
+        "paired_losses": 34,
+        "condition_net_success": {
+          "armature_nominal": 1,
+          "damping_nominal": -5,
+          "frictionloss_nominal": -2
+        }
+      },
+      "C_fixed4": {
+        "mean_pp": -0.5291005291005291,
+        "paired_sd_pp": 0.8971335956514904,
+        "exploratory_t95_pp": [
+          -1.643039016320721,
+          0.5848379581196628
+        ],
+        "seed_net_success": {
+          "501": -6,
+          "505": -2,
+          "509": -4,
+          "513": -1,
+          "517": 3
+        },
+        "seed_effects_pp": {
+          "501": -1.5873015873015872,
+          "505": -0.5291005291005291,
+          "509": -1.0582010582010581,
+          "513": -0.26455026455026454,
+          "517": 0.7936507936507936
+        },
+        "paired_gains": 16,
+        "paired_losses": 26,
+        "condition_net_success": {
+          "armature_nominal": -8,
+          "damping_nominal": -1,
+          "frictionloss_nominal": -1
+        }
+      },
+      "C_fixed8": {
+        "mean_pp": 0.10582010582010581,
+        "paired_sd_pp": 0.9827606148680799,
+        "exploratory_t95_pp": [
+          -1.114438368427253,
+          1.3260785800674646
+        ],
+        "seed_net_success": {
+          "501": 1,
+          "505": 1,
+          "509": -6,
+          "513": 3,
+          "517": 3
+        },
+        "seed_effects_pp": {
+          "501": 0.26455026455026454,
+          "505": 0.26455026455026454,
+          "509": -1.5873015873015872,
+          "513": 0.7936507936507936,
+          "517": 0.7936507936507936
+        },
+        "paired_gains": 18,
+        "paired_losses": 16,
+        "condition_net_success": {
+          "armature_nominal": 1,
+          "damping_nominal": -1,
+          "frictionloss_nominal": 2
+        }
+      },
+      "C_fixed16": {
+        "mean_pp": 0.10582010582010579,
+        "paired_sd_pp": 1.2632101996098752,
+        "exploratory_t95_pp": [
+          -1.4626625210875284,
+          1.67430273272774
+        ],
+        "seed_net_success": {
+          "501": 1,
+          "505": -1,
+          "509": -5,
+          "513": -1,
+          "517": 8
+        },
+        "seed_effects_pp": {
+          "501": 0.26455026455026454,
+          "505": -0.26455026455026454,
+          "509": -1.3227513227513228,
+          "513": -0.26455026455026454,
+          "517": 2.1164021164021163
+        },
+        "paired_gains": 24,
+        "paired_losses": 22,
+        "condition_net_success": {
+          "armature_nominal": 4,
+          "damping_nominal": -2,
+          "frictionloss_nominal": 0
+        }
+      },
+      "C_fixed32": {
+        "mean_pp": -0.3174603174603175,
+        "paired_sd_pp": 1.5357592882222213,
+        "exploratory_t95_pp": [
+          -2.2243573354170407,
+          1.5894367004964058
+        ],
+        "seed_net_success": {
+          "501": -5,
+          "505": -2,
+          "509": -7,
+          "513": 0,
+          "517": 8
+        },
+        "seed_effects_pp": {
+          "501": -1.3227513227513228,
+          "505": -0.5291005291005291,
+          "509": -1.8518518518518519,
+          "513": 0.0,
+          "517": 2.1164021164021163
+        },
+        "paired_gains": 20,
+        "paired_losses": 26,
+        "condition_net_success": {
+          "armature_nominal": -4,
+          "damping_nominal": -4,
+          "frictionloss_nominal": 2
+        }
+      },
+      "C_perm_motion": {
+        "mean_pp": -0.10582010582010581,
+        "paired_sd_pp": 0.7147754542913384,
+        "exploratory_t95_pp": [
+          -0.9933310541501748,
+          0.7816908425099631
+        ],
+        "seed_net_success": {
+          "501": -1,
+          "505": -2,
+          "509": -3,
+          "513": 0,
+          "517": 4
+        },
+        "seed_effects_pp": {
+          "501": -0.26455026455026454,
+          "505": -0.5291005291005291,
+          "509": -0.7936507936507936,
+          "513": 0.0,
+          "517": 1.0582010582010581
+        },
+        "paired_gains": 16,
+        "paired_losses": 18,
+        "condition_net_success": {
+          "armature_nominal": -4,
+          "damping_nominal": 3,
+          "frictionloss_nominal": -1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "created_unix": 1795851389.3053257,
+  "config": "configs/ral/motion_three_hour_v1.json",
+  "config_sha256": "145ee8d5f62b7102f149b7c70d995d0b7ffc71fc1d60be1fbe7c08156005ae6b",
+  "validation": {
+    "unit_tests_passed": 8,
+    "actor_smoke": {
+      "branches": [
+        "D_motion",
+        "C_perm_motion"
+      ],
+      "updates": 2,
+      "paired_start_schedules": true,
+      "matched_per_update_histograms": true,
+      "frozen_wm_critic": true
+    },
+    "fixed_reuse": {
+      "initial_modules_match": true,
+      "full150_update_state_schedule_match": true
+    },
+    "C_joint_smoke": {
+      "branches": [
+        "B_zero_response_from_C",
+        "C_response_from_C"
+      ],
+      "iterations": 2,
+      "paired_initial_modules": true,
+      "new_C_native_teacher_verified": true
+    },
+    "package_check_only_passed": true,
+    "remote_available_artifact_pins_verified": 62,
+    "remote_only_required_artifact_pins": 20
+  },
+  "local_status": "running",
+  "local_current": "s501_train_C_no_response",
+  "local_queue": "logs/ral_motion3h/motion3h01_3090",
+  "remote_status": "awaiting manual transfer and launch",
+  "package": "release/ral/ral_motion3h_code_20261128.tar.gz",
+  "validation_directory": "logs/ral_motion3h_validation",
+  "formal_results": false,
+  "new_campaign_results_available": false
+}

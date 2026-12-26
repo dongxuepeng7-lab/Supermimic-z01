@@ -185,11 +185,14 @@
     {
       "id": "CD9-3090",
       "owner": "3090_train_eval",
-      "status": "budget_exhausted_10_models_trained_34_of_60_evaluations_complete",
+      "status": "original_budget_exhausted_evaluations_completed_in_cd04_supplement",
       "task": "Wait for successful cd01_3090 and released GPU lock, then nine active wall hours; five fixed seeds, matched 6000-iteration B/C_h32 continuation with newly generated 3090-native labels. Original D gate unchanged; no transfer dependency on new 5080 runs. Waiting excluded; unexpected predecessor failure blocks without taking GPU.",
       "execution_record": "logs/ral_cd9/cd02_3090/status.json",
       "review": "release/ral/cd02_3090_review_20261126.json",
-      "result": "10 full-budget models and final file hashes verified. 34 evaluations complete; 26 missing including one budget-interrupted evaluation. No complete five-condition seed pairs. Original nine-hour budget exhausted; estimated 1h53m net evaluation needed from existing weights in separately budgeted supplement. D blocked for all 5 seeds; no new GPU job launched in this review."
+      "result": "10 full-budget models and final file hashes verified. 34 evaluations complete; 26 missing including one budget-interrupted evaluation. No complete five-condition seed pairs. Original nine-hour budget exhausted; estimated 1h53m net evaluation needed from existing weights in separately budgeted supplement. D blocked for all 5 seeds; no new GPU job launched in this review.",
+      "supplementary_review": "release/ral/cd04_full_3090_review_20261127.json",
+      "completion_record": "logs/ral_cd9/cd04_full_3090/status.json",
+      "supplement_result": "Originalcd02 status kept unchanged. cd04 completed26 missing evaluations, yielding60/60. Five-nonreference mean B93.86503%,C_h3293.91411%;difference+0.04908pp,exploratory paired95%[-1.38254,1.48070]. No stable policy advantage."
     },
     {
       "id": "CD-CAP-5080",
@@ -204,33 +207,123 @@
     {
       "id": "CD-FULL-3090",
       "owner": "3090_train_eval",
-      "status": "running_legacy_completion_first",
+      "status": "completed_reviewed_new60_legacy60_no_C_policy_advantage_established",
       "config": "configs/ral/cd_full_night_v1.json",
       "task": "Nine-hour separate campaign; complete declared five-seed six-condition matrix. Reuse34 old evaluations, finish26, then10 refreshed B/C models and60 new evaluations.",
-      "evidence": "release/ral/cd_full_night_design_20261126.json"
+      "evidence": "release/ral/cd_full_night_design_20261126.json",
+      "execution_record": "logs/ral_cd9/cd04_full_3090/status.json",
+      "review": "release/ral/cd04_full_3090_review_20261127.json",
+      "result": "116 jobs;10 new2000-iteration models;60/60 new evaluations. OldCD02 matrix completed60/60:34 reused+26 supplemented. Active7h26m11s;finished2026-11-27 07:01:29 Beijing. NewCw05-B -0.98160pp;legacyC_h32-B +0.04908pp, both exploratory intervals cross0. No local training process detected at review."
     },
     {
       "id": "CD-FULL-5080",
       "owner": "5080_train_eval",
-      "status": "packaged_awaiting_remote_launch",
+      "status": "completed_reviewed_240_evaluations_empirical_D_no_advantage_established",
       "config": "configs/ral/cd_full_night_v1.json",
       "task": "Nine-hour separate campaign; complete declared five-seed six-condition matrix. 15 B/C models,20 empirical-risk/permuted/fixed16/fixed32 actor branches,5 exact live-parent exports;240 evaluations. Empirical D is not original certified D.",
-      "evidence": "release/ral/cd_full_night_design_20261126.json"
+      "evidence": "release/ral/cd_full_night_design_20261126.json",
+      "review": "release/ral/cd04_full_5080_review_20261127.json",
+      "result": "315 jobs;15 joint models+20 actor-window branches+5 live exports;240/240 evaluations,39120 episodes;7h54m09s. B_refresh93.7669%,C_h4_w0193.5706%,C_h4_w0594.0613%. Cw05-B +0.29448pp, paired interval crosses0. Empirical D93.9632%,perm93.9141%,fixed1694.2086%,fixed3293.7178%. All original strict8/32 validation bins fail; empirical D is not certified D."
+    },
+    {
+      "id": "DV2-3090",
+      "owner": "3090_train_eval",
+      "status": "completed_with_four_blocked_seeds_one_trained_seed",
+      "config": "configs/ral/dv2_task_gradient_v1.json",
+      "task": "Nine-hour ceiling. Five independent CD04 C_h4_w05 parents. Native task-gradient labels and fit/cal selector; eligible seeds train C_fixed16/D_v2/C_perm_v2;100 declared evaluation cells with shared live FP32 parent. Frozen WM/critic, matched starts and dense32 compute. Blocked/missing distinct from zero; no result guarantee.",
+      "implementation": "release/ral/dv2_implementation_20261127.json",
+      "execution_record": "logs/ral_dv2/dv2_01_3090/status.json",
+      "result": "Finished2026-11-27 18:58 Beijing;58 jobs,3 actor models at300 updates forseed513,40 evaluations/6520episodes;60 blocked cells,0 missing. D_v2 mean completion tiesfixed16, -1.71779pp vspermuted, -3.55828pp vsparent;one eligible seed only.",
+      "review": "logs/ral_dv2/dv2_01_3090/summary.json"
+    },
+    {
+      "id": "DV2-5080",
+      "owner": "5080_train_eval",
+      "status": "not_started_user_confirmed",
+      "config": "configs/ral/dv2_task_gradient_v1.json",
+      "task": "Nine-hour ceiling. Five independent CD04 C_h4_w05 parents. Native task-gradient labels and fit/cal selector; eligible seeds train four fixed horizons/D_v2/C_perm_v2;210 declared evaluation cells with shared live FP32 parent. Frozen WM/critic, matched starts and dense32 compute. Blocked/missing distinct from zero; no result guarantee.",
+      "implementation": "release/ral/dv2_implementation_20261127.json",
+      "result": "User explicitly states5080D_v2 was not trained. Code/package/plan only; no5080D_v2 results. HistoricalCD04D_emp remains completed and separate."
+    },
+    {
+      "id": "D2H-3090",
+      "owner": "3090_train_eval",
+      "status": "completed_24_evaluations_no_D_superiority",
+      "config": "configs/ral/d_two_hour_v1.json",
+      "task": "Two-hour upper bound including evaluation. Same eligible3090seed513parent and frozen D_v2 selector; common400-fit-state action anchor. Matched fixed16/D_v2/permuted branches plus original live parent.3090:50updates,24cells.5080:150updates with50/150prespecified snapshots,42cells. One case, no guarantee of superiority or cross-device seed pooling.",
+      "execution_record": "logs/ral_d2h/d2h_01_3090/status.json",
+      "result": "Finished2026-11-27 23:22:15 Beijing;1h48m55s;three50-updateactorbranches+liveparent;24/24evaluations=3912episodes;pairing verified. D minusfixed16 -0.36810pp, minuspermuted -1.71779pp, minusparent -0.73620pp across5primaryconditions;one seed only.",
+      "review": "logs/ral_d2h/d2h_01_3090/summary.json"
+    },
+    {
+      "id": "D2H-5080",
+      "owner": "5080_train_eval",
+      "status": "completed_reviewed_42_evaluations_no_D_superiority",
+      "config": "configs/ral/d_two_hour_v1.json",
+      "task": "Two-hour upper bound including evaluation. Same eligible3090seed513parent and frozen D_v2 selector; common400-fit-state action anchor. Matched fixed16/D_v2/permuted branches plus original live parent.3090:50updates,24cells.5080:150updates with50/150prespecified snapshots,42cells. One case, no guarantee of superiority or cross-device seed pooling.",
+      "execution_record": "logs/ral_d2h/d2h_01_5080/status.json",
+      "result": "42/42evaluations;150-updateprimaryDvsfixed16+0.12270pp,vspermutation-0.85890pp,vsparent-0.36810pp;one eligible parent seed513,not independent of3090replication;no established adaptive advantage.",
+      "review": "release/ral/d2h_review_20261128.json"
+    },
+    {
+      "id": "D9-3090",
+      "owner": "3090_train_eval",
+      "status": "completed_reviewed_all_fallback_no_adaptive_D",
+      "config": "configs/ral/d_nine_hour_v1.json",
+      "task": "Nine-hour cap. Native six-direction labels including four fit-only Adam directions; session-OOF relative-risk selector; comparative OOF/cal validation;150-updatepaired fixed4/8/16/32,D_cf,permutation and parent.3090two seeds501/505;5080five seeds501/505/509/513/517. Failed calibration becomes explicit fixed fallback aliases; no claim of adaptive success.",
+      "execution_record": "logs/ral_d9/d9_01_3090/status.json",
+      "implementation": "release/ral/d9_implementation_20261128.json",
+      "result": "78completed jobs;8fixed-window actor runs at150updates;60ordinary+4repeat evaluations,10432episodes;24fixed-model aliases,not new observations.0/2adaptive selector passes;noD/permutationtraining. Parent92.51534%,fixed491.84049%;no demonstrated adaptive superiority.",
+      "review": "release/ral/d9_review_20261128.json"
+    },
+    {
+      "id": "D9-5080",
+      "owner": "5080_train_eval",
+      "status": "completed_reviewed_all_fallback_no_adaptive_D",
+      "config": "configs/ral/d_nine_hour_v1.json",
+      "task": "Nine-hour cap. Native six-direction labels including four fit-only Adam directions; session-OOF relative-risk selector; comparative OOF/cal validation;150-updatepaired fixed4/8/16/32,D_cf,permutation and parent.3090two seeds501/505;5080five seeds501/505/509/513/517. Failed calibration becomes explicit fixed fallback aliases; no claim of adaptive success.",
+      "execution_record": "logs/ral_imports/d9_01_5080_review/d9_01_5080/status.json",
+      "implementation": "release/ral/d9_implementation_20261128.json",
+      "review": "release/ral/d9_review_20261128.json",
+      "result": "195completed jobs;20fixed-window actor runs at150updates;150ordinary+10repeat evaluations,26080episodes;60fixed-model aliases,not new observations.0/5adaptive selector passes;noD/permutationtraining. Parent92.85890%,fixed492.56442%;no demonstrated adaptive superiority."
+    },
+    {
+      "id": "MOTION3H-C-3090",
+      "owner": "3090",
+      "status": "completed_reviewed",
+      "config": "configs/ral/motion_three_hour_v1.json",
+      "task": "Three-hour C continuation from common C parents501/505. ResponseH4/w0.05 vsresponse0,2000iterations each, plusEMAparent. Two scenarios,two process repeats,24evals. IncrementalCresponseablation,not originalB/Ccomparison.",
+      "execution_record": "logs/ral_motion3h/motion3h01_3090/status.json",
+      "implementation": "release/ral/motion3h_implementation_20261128.json",
+      "review": "release/ral/motion3h01_review_20261128.json",
+      "result": "24/24 evaluations. Primary C response 1213/1304 vs response off 1202/1304 (+0.84 pp), opposite effects in the two seeds."
+    },
+    {
+      "id": "MOTION3H-D-5080",
+      "owner": "5080",
+      "status": "completed_reviewed",
+      "config": "configs/ral/motion_three_hour_v1.json",
+      "task": "Three-hour empirical single-actor motion-conditioned BPTT from twoCparents. Fit-only scoutcompletion,reference descriptors,sessionOOF windows;150matched actorupdates. Reuse fourD9fixedweights,trainD+shuffled,reevaluate sevenmodels across3scenarios,two repeats,84cells. Primary63selector-heldoutmotions;historicallyseenlibrary,not untouchedfinaltest.",
+      "execution_record": "logs/ral_imports/motion3h01_5080_review/motion3h01_5080/status.json",
+      "implementation": "release/ral/motion3h_implementation_20261128.json",
+      "review": "release/ral/motion3h01_review_20261128.json",
+      "result": "84/84 evaluations. On the 63 selector-held-out clips D scored 657/756 vs fixed4 666/756 and shuffled 660/756. Both seeds used multiple windows. Primary D pilot criterion not met."
     }
   ],
-  "current_execution_requirements": "docs/ral_cd_full_night_20261126.txt",
-  "current_execution_config": "configs/ral/cd_full_night_v1.json",
+  "current_execution_requirements": "docs/ral_motion3h_20261128.txt",
+  "current_execution_config": "configs/ral/motion_three_hour_v1.json",
   "current_frozen_protocol": null,
-  "current_execution_state": "3090_cd04_full_running_5080_cd04_full_packaged",
-  "current_review": "release/ral/cd03_strength_5080_review_20261126.json",
+  "current_execution_state": "motion3h_both_completed_reviewed",
+  "current_review": "release/ral/motion3h01_review_20261128.json",
   "current_backend_review": "release/ral/constraint01_3090_review_20261125.json",
-  "current_validation": "release/ral/cd_full_night_implementation_20261126.json",
+  "current_validation": "release/ral/motion3h_implementation_20261128.json",
   "current_machine_availability": {
-    "5080": "cd04_full_package_ready_requires_remote_launch",
-    "3090": "cd04_full_running_since_20261126_2335_ceiling_20261127_0835",
+    "5080": "motion3h01 completed and reviewed. Subsequent GPU usage unobserved.",
+    "3090": "motion3h01 completed and reviewed. Subsequent GPU usage unobserved.",
     "4090": "excluded_user_reassigned_and_old_weights_deleted"
   },
   "current_protocol_creation": "Runtime status.json contract freezes code/data/assets/dependency versions; each handoff carries the same contract.",
-  "current_5080_execution_config": "configs/ral/cd_full_night_v1.json",
-  "current_3090_review": "release/ral/cd02_3090_review_20261126.json"
+  "current_5080_execution_config": "configs/ral/motion_three_hour_v1.json",
+  "current_3090_review": "release/ral/motion3h01_review_20261128.json",
+  "current_experiment_history": "release/ral/experiment_history_20261127.json"
 }
