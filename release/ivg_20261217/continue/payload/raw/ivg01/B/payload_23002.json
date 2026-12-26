@@ -1,0 +1,15 @@
+{
+  "script": "a390f84a4dea24b4c259ac62ae0032734d37948f87add9574bc778ce0bacc96c",
+  "csv": "6d0c5bc749cd4c7dd5481bb2298a833e72a815e10033b56778dee5836b0bf373",
+  "seed": 23002,
+  "mode": "payload",
+  "actor": "0e07db8d79ba1f3f8011faa865429b9591b6e90378a0f891ad3ef9f64ea92c44",
+  "method": "B",
+  "config": "88cb00edbf190a0111bf7e8e18cf7c758f850e05da0429dbfb28ffd923f5fbca",
+  "params": "c9c808a17b24fe5f47a2fa6ed4b4f22a71a9ce1808885c71e817c1ce60998c43",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "adapter": null,
+  "seconds": 157.23867267899914,
+  "archive": 149,
+  "nominal_differences": []
+}

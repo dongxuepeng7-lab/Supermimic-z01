@@ -1,0 +1,13 @@
+{
+  "script": "a390f84a4dea24b4c259ac62ae0032734d37948f87add9574bc778ce0bacc96c",
+  "csv": "8ac1b82db7e5272b28c3e2e08678204900a77fbe68a0db19c7f5a9ae80737625",
+  "seed": 23001,
+  "mode": "push",
+  "actor": "3d9df01227b480713b9184aed52736bdcbe3506b425e43be836a92eaf304b2fc",
+  "method": "aligned",
+  "config": "88cb00edbf190a0111bf7e8e18cf7c758f850e05da0429dbfb28ffd923f5fbca",
+  "params": "c9c808a17b24fe5f47a2fa6ed4b4f22a71a9ce1808885c71e817c1ce60998c43",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "adapter": "6ee4a592b8cfc65983db024adb567134c097fc4f3bf56b05435ad7c1b85db2d6",
+  "seconds": 9.448521866999954
+}
