@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "checks": {
+    "train_finite": true,
+    "cal_finite": true,
+    "eval_finite": true,
+    "completion": true,
+    "response_enabled": true,
+    "exclusive_gpu": true,
+    "E_R4_decreased": true,
+    "rmse32_rad_decreased": true
+  },
+  "protocol_sha256": "338bdf1f4fe6b9cb9523485e18e8d082e8f8df27233a7558352b02c4e64b9beb",
+  "source_manifest": "7d5892c144985d1930c6f26b3a1c63c7414d3ef80493537e75716c3b3c75ffcc",
+  "seed": 23001,
+  "completed": 143,
+  "trial": "runs/r27_full_ermimic/train/s23001_Full/attempt_20261222_144928",
+  "criteria": {
+    "sanity_seed": 23001,
+    "completed_min": 139,
+    "reference": "existing primary threshold 139/163; historical B 143-149",
+    "trajectory": "compare update 5000 to random initialization on the same 116 cal blocks; also show all 11 checkpoints and change vs update 500",
+    "require_finite": true,
+    "no_outcome_stop_after_passing": true
+  },
+  "numeric": {
+    "nonfinite_policy_updates": 0,
+    "bad_wm_steps": 0,
+    "bad_actor_steps": 0,
+    "wm_updates": 25000,
+    "peak_allocated_MiB": 2261.5849609375,
+    "peak_reserved_MiB": 6342.0,
+    "invalid_log_entries": [],
+    "finite": true,
+    "median_effective": 0.013588440604507923,
+    "clipped_fraction": 0.9997895179962113,
+    "positive_steps": 5000
+  },
+  "initial": {
+    "target": 0,
+    "sim_steps": 0,
+    "iteration": 0,
+    "elapsed_s": 70.01741138799116,
+    "file": "policy_00.pt",
+    "blocks": 116,
+    "weights_finite": true,
+    "finite": true,
+    "rmse32_rad": 0.3719872011557207,
+    "E_R4": 15.651357270669996,
+    "E_R8": 73.89330164108675,
+    "E_R32": 112.9048753167752,
+    "zero_R4": 15.651357270669996,
+    "zero_R8": 73.89330164108675,
+    "zero_R32": 112.9048753167752
+  },
+  "at_500": {
+    "target": 1345536,
+    "sim_steps": 1345536,
+    "iteration": 500,
+    "elapsed_s": 566.2234539570054,
+    "file": "policy_01.pt",
+    "blocks": 116,
+    "weights_finite": true,
+    "finite": true,
+    "rmse32_rad": 0.050881745653975255,
+    "E_R4": 15.249422192437788,
+    "E_R8": 73.80833468037034,
+    "E_R32": 112.86056089967347,
+    "zero_R4": 15.651357270669996,
+    "zero_R8": 73.89330164108675,
+    "zero_R32": 112.9048753167752
+  },
+  "final": {
+    "target": 12865536,
+    "sim_steps": 12865536,
+    "iteration": 5000,
+    "elapsed_s": 1491.1726785579813,
+    "file": "policy_10.pt",
+    "blocks": 116,
+    "weights_finite": true,
+    "finite": true,
+    "rmse32_rad": 0.04071667149166671,
+    "E_R4": 15.179783924831991,
+    "E_R8": 73.72745623924011,
+    "E_R32": 112.83853844404268,
+    "zero_R4": 15.651357270669996,
+    "zero_R8": 73.89330164108675,
+    "zero_R32": 112.9048753167752
+  },
+  "tolerance": {
+    "cross_process_repeat_failures": 20,
+    "total": 516,
+    "independent_runs": [
+      {
+        "run": 0,
+        "failed": 65,
+        "fit_failures": 49,
+        "cal_failures": 16,
+        "response": 47,
+        "forward": 43,
+        "repeat": 25,
+        "cpu_repeat": 0,
+        "reconstruction": 0,
+        "state_transfer": 0
+      },
+      {
+        "run": 1,
+        "failed": 63,
+        "fit_failures": 47,
+        "cal_failures": 16,
+        "response": 46,
+        "forward": 43,
+        "repeat": 26,
+        "cpu_repeat": 0,
+        "reconstruction": 0,
+        "state_transfer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "cross_process_repeat_failures": 20,
+  "total": 516,
+  "independent_runs": [
+    {
+      "run": 0,
+      "failed": 65,
+      "fit_failures": 49,
+      "cal_failures": 16,
+      "response": 47,
+      "forward": 43,
+      "repeat": 25,
+      "cpu_repeat": 0,
+      "reconstruction": 0,
+      "state_transfer": 0
+    },
+    {
+      "run": 1,
+      "failed": 63,
+      "fit_failures": 47,
+      "cal_failures": 16,
+      "response": 46,
+      "forward": 43,
+      "repeat": 26,
+      "cpu_repeat": 0,
+      "reconstruction": 0,
+      "state_transfer": 0
+    }
+  ]
+}

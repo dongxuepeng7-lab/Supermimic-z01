@@ -1,0 +1,20 @@
+[
+  {
+    "path": "logs/ral_online_8h/online_night01_3090/backend_full_r0/summary.json",
+    "sha256": "0026c3746ff71074e2abde0578461ab0019642cc2b3f329d1323eb9f3787af47",
+    "total": 516,
+    "failed": 65,
+    "response": 47,
+    "forward": 42,
+    "repeat": 24
+  },
+  {
+    "path": "logs/ral_online_8h/online_night01_3090/backend_full_r1/summary.json",
+    "sha256": "71116605f23123528d9d53ebfa1297585eb078d93ccd97dfcdb12903c54bca9d",
+    "total": 516,
+    "failed": 67,
+    "response": 46,
+    "forward": 42,
+    "repeat": 26
+  }
+]
