@@ -23,6 +23,7 @@ parser.add_argument("--experiment_group", choices=("A0", "A", "A+", "B", "C"), d
                     help="RA-L group; C-perm/D use tools/ral.py window-train with a frozen C checkpoint")
 parser.add_argument("--parameter_manifest", default=None)
 parser.add_argument("--response_manifest", default=None)
+parser.add_argument("--comparison_dir", help="cross-framework clock and policy-only output")
 parser.add_argument("--protocol", default=None)
 parser.add_argument("--wm_fit_source", choices=("legacy", "online"), default="legacy",
                     help="legacy fits frozen pairs; online keeps replay forward fitting and optionally adds native GPU responses")
@@ -347,12 +348,20 @@ with model_rng(args.seed, "critic", args.paired_initialization):
     critic = Critic(CRITIC_IN).to(ldev)
 if args.paired_initial_reference and not args.paired_parent:
     check_initial_reference({"pi": pi, "critic": critic}, args.paired_initial_reference)
+benchmark = None
+if args.comparison_dir:
+    if args.experiment_group != "B" or args.max_hours is not None or args.pipeline:
+        raise ValueError("The cross-framework clock requires the fixed-budget single-GPU B group")
+    from partymimic.experiments.comparison_clock import ComparisonClock
+    benchmark = ComparisonClock(args.comparison_dir)
+
 ledger = None
 if args.experiment_group and not args.paired_parent:
     from partymimic.experiments.runtime import RunLedger
     ledger = RunLedger(args, robot, {"wm": wm, "pi": pi, "critic": critic})
-    torch.save({"wm": wm.state_dict(), "pi": pi.state_dict(), "critic": critic.state_dict(),
-                "args": vars(args), "iteration": 0, "sim_steps": 0}, os.path.join(args.log_dir, "initial.pt"))
+    if benchmark is None:
+        torch.save({"wm": wm.state_dict(), "pi": pi.state_dict(), "critic": critic.state_dict(),
+                    "args": vars(args), "iteration": 0, "sim_steps": 0}, os.path.join(args.log_dir, "initial.pt"))
 assert not args.lr_decay_by or args.lr_decay_ret > 0, "--lr_decay_by needs --lr_decay_ret"
 # the learning rate is a device tensor (filled every iteration) and Adam keeps its step on the GPU, so the captured
 # optimizer steps follow the schedule
@@ -1258,6 +1267,12 @@ else:
 
 
 stats = {"r": [], "ep_len": [], "ep_ret": [], "term": [], "done": [], "velocity_over_frac": [], "velocity_ratio_max": []}
+if benchmark:
+    def publish_local(path):
+        actor = pi_avg.module if pi_avg is not None else pi
+        torch.save({"pi": actor.state_dict(), "args": vars(args)}, path)
+    benchmark.checkpoint(0, 0, publish_local)
+    benchmark.mark("first_collection_start")
 collect(args.warmup_steps, stats)  # the replay buffer is not checkpointed, so a resumed run refills it too
 if args.pipeline:
     PIPE.sync_actor(args.warmup_steps)
@@ -1346,6 +1361,8 @@ for it in range(start_it, args.iterations):
                 pl, vl, ir, gn, surv = policy_update_g()
         if pi_avg is not None and int(pi_avg.n_averaged) == n_avg0:
             pi_avg.n_averaged += 1  # ema_update (and a graph replay) does not advance the host-side counter
+        if benchmark and it == 0:
+            benchmark.mark("first_policy_update_completed")
         agg["pi"].append(pl), agg["v"].append(vl), agg["ir"].append(ir), agg["gn"].append(gn), agg["surv"].append(surv)
     elif args.pipeline:
         PIPE.recv_actor()
@@ -1401,6 +1418,9 @@ for it in range(start_it, args.iterations):
     timed = args.ckpt_minutes > 0 and wall >= next_ckpt_s
     if timed:
         next_ckpt_s += args.ckpt_minutes * 60
+    if benchmark:
+        benchmark.checkpoint(sim_steps, it + 1, publish_local)
+        continue
     final_ck = it + 1 == args.iterations or out_of_time
     if not final_ck and ((it + 1) % args.ckpt_every == 0 or timed):
         sd = pi_avg.module.state_dict() if pi_avg is not None else pi_l.state_dict()

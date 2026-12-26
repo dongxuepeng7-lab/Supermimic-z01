@@ -62,11 +62,11 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluation_summary(r, {"a.npz": "hash"})
 
-    def test_unimplemented_online_c_fails_before_cuda_start(self):
+    def test_online_c_requires_explicit_response_before_cuda_start(self):
         result = subprocess.run([sys.executable, "-m", "partymimic.train", "--experiment_group", "C",
                                  "--wm_fit_source", "online"], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(result.returncode, 2)
-        self.assertIn("C hybrid supervision is not implemented", result.stderr)
+        self.assertIn("Online C requires --online_response", result.stderr)
 
 
 if __name__ == "__main__":

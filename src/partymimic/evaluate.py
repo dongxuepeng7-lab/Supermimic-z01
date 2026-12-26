@@ -25,6 +25,7 @@ parser.add_argument("--robot", type=str, default="z01", choices=("z01",), help="
 parser.add_argument("--run_dir", type=str, required=True)
 parser.add_argument("--watch", action="store_true")
 parser.add_argument("--ckpt", type=str, default=None, help="evaluate one checkpoint")
+parser.add_argument("--comparison_list", help="JSON list of checkpoint/output pairs to score in a shared deterministic environment")
 parser.add_argument("--record", type=str, default=None, help="save trajectories (npz) for rendering")
 parser.add_argument("--motion_dir", type=str, default=None, help="defaults to the robot's motion directory")
 parser.add_argument("--every", type=int, default=1, help="evaluate every n-th checkpoint")
@@ -102,15 +103,23 @@ clip_of = torch.arange(N, device=dev) % C
 
 @torch.no_grad()
 def evaluate(env: TrackingSim, ck: dict, record: str | None = None) -> dict:
-    a_ = ck["args"]
-    K, Hh = a_["goal_frames"], a_["hist"]
-    assert a_.get("interface", "joint") == motion.interface, "checkpoint and the run's args.json differ in --interface"
-    networks.AMP_DTYPE = torch.bfloat16 if a_.get("amp", "none") == "bf16" else None
-    widths = lambda key, default: tuple(int(x) for x in a_.get(key, default).split(","))  # noqa: E731
-    pi = Policy(mdp.obs_dim, motion.goal_dim(K), robot.num_joints, hist=Hh, enc_hidden=widths("enc_hidden", "2048,1024,512,256"),
-                dec_hidden=widths("dec_hidden", "2048,1024,512,256"), **policy_kwargs(a_, robot)).to(dev)  # fmt: skip
-    pi.load_state_dict(ck["pi"])
-    pi.eval()
+    official = ck.get("format") == "supermimic_z01_rep_state_v1"
+    if official:
+        from partymimic.experiments.official_policy import OfficialPolicy
+        pi = OfficialPolicy(ck, dev)
+        expected = ck["probe"]
+        actual = pi(expected["obs"], expected["goal"])
+        torch.testing.assert_close(actual, expected["actions"], rtol=0.002, atol=0.002)
+    else:
+        a_ = ck["args"]
+        K, Hh = a_["goal_frames"], a_["hist"]
+        assert a_.get("interface", "joint") == motion.interface, "checkpoint and the run's args.json differ in --interface"
+        networks.AMP_DTYPE = torch.bfloat16 if a_.get("amp", "none") == "bf16" else None
+        widths = lambda key, default: tuple(int(x) for x in a_.get(key, default).split(","))  # noqa: E731
+        pi = Policy(mdp.obs_dim, motion.goal_dim(K), robot.num_joints, hist=Hh, enc_hidden=widths("enc_hidden", "2048,1024,512,256"),
+                    dec_hidden=widths("dec_hidden", "2048,1024,512,256"), **policy_kwargs(a_, robot)).to(dev)  # fmt: skip
+        pi.load_state_dict(ck["pi"])
+        pi.eval()
     ids = torch.arange(N, device=dev)
     env.done_eval[:] = False
     env.failed_eval[:] = False
@@ -125,9 +134,12 @@ def evaluate(env: TrackingSim, ck: dict, record: str | None = None) -> dict:
     traj = {"root_p": [], "root_quat": [], "q": [], "f": [], "alive": []}
     while not bool(env.done_eval.all()):
         S = env.state()
-        o = env.observe()
-        hist = o.unsqueeze(1).repeat(1, Hh, 1) if hist is None else torch.cat((hist[:, 1:], o.unsqueeze(1)), 1)
-        a = pi(hist, motion.goal(env.f, K))
+        if official:
+            a = pi.predict(S, env.f, motion)
+        else:
+            o = env.observe()
+            hist = o.unsqueeze(1).repeat(1, Hh, 1) if hist is None else torch.cat((hist[:, 1:], o.unsqueeze(1)), 1)
+            a = pi(hist, motion.goal(env.f, K))
         alive = ~env.done_eval.clone()
         if record:
             from partymimic.rotations import mat_to_quat
@@ -187,6 +199,22 @@ def evaluate(env: TrackingSim, ck: dict, record: str | None = None) -> dict:
 
 sim_cfg = make_sim(robot)
 env = TrackingSim(sim_cfg, N, robot, motion, mdp, dev, eval_mode=True, randomize=args.dr_from is not None)
+if args.comparison_list:
+    if args.dr_from or args.repeats != 1 or args.plant != "identified":
+        raise ValueError("Cross-framework scoring requires deterministic identified-plant evaluation")
+    from pathlib import Path
+    for entry in json.loads(Path(args.comparison_list).read_text()):
+        out = Path(entry["out"])
+        ck = torch.load(entry["ckpt"], map_location=dev, weights_only=True)
+        torch.manual_seed(args.seed)
+        result = evaluate(env, ck)
+        if not np.isfinite(result["norm_return"]):
+            raise ValueError(f"Non-finite score for {entry['ckpt']}")
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(result, allow_nan=False))
+        os.replace(tmp, out)
+        print(f"{out.name}: completed {C-result['n_failed']}/{C}", flush=True)
+    sys.exit(0)
 if args.ckpt:
     ck = torch.load(args.ckpt, map_location=dev)
     res = evaluate(env, ck, args.record)

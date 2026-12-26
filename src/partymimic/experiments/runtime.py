@@ -56,6 +56,14 @@ class RunLedger:
             p.name: sha256(p)
             for p in sorted(Path(args.motion_dir or robot.motion_dir).glob("*.npz"))
         }
+        released = repo / "release/ral/z01_comparison_source.json"
+        if getattr(args, "comparison_dir", None) and released.is_file():
+            source_info = json.loads(released.read_text())
+            if object_hash(source) != source_info["source_sha256"]:
+                raise ValueError("Packaged comparison source differs from its manifest")
+            revision = source_info["base_git_revision"]
+        else:
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
         self.data = dict(
             schema_version=1,
             run_id=self.root.name,
@@ -74,9 +82,7 @@ class RunLedger:
             if args.response_manifest
             else None,
             protocol_sha256=sha256(args.protocol) if args.protocol else None,
-            git_revision=subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=repo, text=True
-            ).strip(),
+            git_revision=revision,
             gpu=torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu",
             torch_version=torch.__version__,
             control_dt=0.02,
