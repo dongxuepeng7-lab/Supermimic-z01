@@ -1,1 +1,9 @@
 *.usd filter=lfs diff=lfs merge=lfs -text
+# Preserve the original bytes for the archived input and result digests.
+release/ivg_20261217/** -text
+release/r27_full_ermimic/** -text
+release/ral/params*.csv -text
+release/ral/sources/*.json -text
+release/ral/fig9_5080/** -text
+release/ral/pairs_r68/** -text
+release/**/*.svg linguist-generated=true

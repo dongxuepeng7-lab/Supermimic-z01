@@ -25,3 +25,12 @@ MUJOCO_LOG.TXT
 build/
 dist/
 *.egg-info/
+
+# Local working sets. Publish selected, reviewed snapshots under release/.
+/runs/
+/tmp/
+/output/
+/outputs/
+/release/ral/*.tar.gz
+# Local manuscript revisions and review material. Existing tracked files stay tracked.
+/SCI论文草稿/

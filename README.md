@@ -1,5 +1,7 @@
 # Z01 v1.6 · PartyMimic
 
+[实验修改索引](docs/z01_history.md) · [R27 五种子三组对比](release/r27_full_ermimic/README.md) · [IV-G 负载与推扰评估](release/ivg_20261217/README.md) · [R68 关节参数和后空翻复查](release/ral/pairs_r68/diagnosis.md)
+
 基于 PartyMimic 的 **Z01 v1.6 全身动作跟踪项目**：包含机器人模型、G1 → Z01 动作重定向、轨迹约束与筛选、策略训练、仿真评估和播放。机器人名称统一为 `z01`，包含 **26 个转动关节、27 个连杆**，支持 `joint` 和 `sparse5` 参考接口。
 
 本项目仅保留 Z01 运行链路。G1 模型与 LAFAN1 数据作为重定向输入和动作对照保留；训练和播放入口仅支持 Z01。
